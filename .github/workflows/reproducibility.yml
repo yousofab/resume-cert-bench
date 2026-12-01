@@ -67,3 +67,5 @@ jobs:
         run: python scripts/run_witness_redo.py --check results/witness_redo_v1.json
       - name: Reproduce bounded multi-revision replay and recovery interruptions
         run: python scripts/run_authority_redo_chain.py --check results/authority_redo_chain_v1.json
+      - name: Reproduce witnessed checkpoint rebuilding and publication interruptions
+        run: python scripts/run_authority_checkpoint.py --check results/authority_checkpoint_v1.json

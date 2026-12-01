@@ -105,7 +105,7 @@ class WitnessedAuthority:
             raise StateMismatch("authority lacks its witnessed revision")
         return row[0]
 
-    def _advance(self, witness, head, candidate, transition):
+    def _advance(self, witness, head, candidate, transition, db):
         updated = witness.execute("""
             UPDATE authority_heads SET revision=revision+1, digest=?
             WHERE provider_id=? AND store_id=? AND revision=? AND digest=?
@@ -127,7 +127,7 @@ class WitnessedAuthority:
             candidate = _commitment(db)
             if previous != candidate:
                 with write_transaction(witness):
-                    self._advance(witness, head, candidate, transition)
+                    self._advance(witness, head, candidate, transition, db)
                 # If the process exits here, serving the predecessor image is
                 # unsafe: it could also be a restore after a successful commit.
                 db.execute("UPDATE authority_revision SET revision=? WHERE singleton=1", (head[0] + 1,))

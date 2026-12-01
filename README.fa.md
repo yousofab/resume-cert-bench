@@ -56,6 +56,10 @@
 
 در [مطالعهٔ بازیابی چندتغییری](docs/research/AUTHORITY_REDO_CHAIN_V1_FA.md)، پنجرهٔ چهار تغییر، چهار نسخه از شش نسخهٔ پشتیبان عقب‌افتاده را بازسازی کرد. آزمون‌های خرابی، برگشت کامل تراکنش بازاجرا و تلاش مجدد پس از خروج فرایند را بررسی می‌کنند.
 
+## بازسازی فایل ازدست‌رفتهٔ مقصد
+
+در [مطالعهٔ تصویر شاهددار](docs/research/AUTHORITY_CHECKPOINT_V1_FA.md)، با همان سقف چهار رکورد بازاجرا، مرجع از یک تصویر مستقل ساخته شد. هر پنج وضعیت آزمایشی به فایل تازهٔ قابل‌تأیید رسیدند، از جمله ازبین‌رفتن کامل فایل مقصد.
+
 ## منابع و بازتولید
 
 - [طرح پژوهش](docs/research/RESEARCH_PROTOCOL_FA.md)
@@ -91,4 +95,5 @@ python scripts/run_provider_authority.py --check results/provider_authority_v1.j
 python scripts/run_authority_rollback.py --check results/authority_rollback_v1.json
 python scripts/run_witness_redo.py --check results/witness_redo_v1.json
 python scripts/run_authority_redo_chain.py --check results/authority_redo_chain_v1.json
+python scripts/run_authority_checkpoint.py --check results/authority_checkpoint_v1.json
 ```
