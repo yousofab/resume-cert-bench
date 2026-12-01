@@ -69,9 +69,9 @@ def _replay_transition(db, command, successor_digest):
 class RecoverableAuthority(WitnessedAuthority):
     """Retain the latest typed redo command atomically with the witness head."""
 
-    def _advance(self, witness, head, candidate, transition):
+    def _advance(self, witness, head, candidate, transition, db):
         command = _encode_transition(transition)
-        super()._advance(witness, head, candidate, transition)
+        super()._advance(witness, head, candidate, transition, db)
         witness.execute("""
             INSERT INTO authority_redo VALUES (?, ?, ?, ?, ?, ?)
             ON CONFLICT(provider_id, store_id) DO UPDATE SET

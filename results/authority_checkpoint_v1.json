@@ -1,0 +1,320 @@
+{
+  "fault_runs": [
+    {
+      "exit_code": null,
+      "fault": "corrupt_checkpoint",
+      "published_initially": false,
+      "rebuild_on_retry": true,
+      "source_confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "state": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      }
+    },
+    {
+      "exit_code": null,
+      "fault": "missing_redo_suffix",
+      "published_initially": false,
+      "rebuild_on_retry": true,
+      "source_confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "state": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      }
+    },
+    {
+      "exit_code": 73,
+      "fault": "exit_before_publish",
+      "published_initially": false,
+      "rebuild_on_retry": true,
+      "source_confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "state": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      }
+    },
+    {
+      "exit_code": 73,
+      "fault": "exit_after_publish",
+      "published_initially": true,
+      "rebuild_on_retry": false,
+      "source_confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "state": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      }
+    }
+  ],
+  "matched_runs": [
+    {
+      "exported": false,
+      "original_preserved": false,
+      "policy": "bounded_redo",
+      "replayed": 2,
+      "retained": {
+        "checkpoint_bytes": 0,
+        "checkpoint_revision": null,
+        "redo_revisions": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "scenario": "backup_lag_2",
+      "source_confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "status": "recovered_in_place",
+      "verified_state": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      }
+    },
+    {
+      "exported": false,
+      "original_preserved": true,
+      "policy": "bounded_redo",
+      "replayed": 0,
+      "retained": {
+        "checkpoint_bytes": 0,
+        "checkpoint_revision": null,
+        "redo_revisions": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "scenario": "backup_lag_5",
+      "source_confirmations": [],
+      "status": "quarantined",
+      "verified_state": null
+    },
+    {
+      "exported": false,
+      "original_preserved": true,
+      "policy": "bounded_redo",
+      "replayed": 0,
+      "retained": {
+        "checkpoint_bytes": 0,
+        "checkpoint_revision": null,
+        "redo_revisions": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "scenario": "same_revision_divergence",
+      "source_confirmations": [],
+      "status": "quarantined",
+      "verified_state": null
+    },
+    {
+      "exported": false,
+      "original_preserved": true,
+      "policy": "bounded_redo",
+      "replayed": 0,
+      "retained": {
+        "checkpoint_bytes": 0,
+        "checkpoint_revision": null,
+        "redo_revisions": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "scenario": "unreadable_file",
+      "source_confirmations": [],
+      "status": "quarantined",
+      "verified_state": null
+    },
+    {
+      "exported": false,
+      "original_preserved": true,
+      "policy": "bounded_redo",
+      "replayed": 0,
+      "retained": {
+        "checkpoint_bytes": 0,
+        "checkpoint_revision": null,
+        "redo_revisions": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "scenario": "provider_absent",
+      "source_confirmations": [],
+      "status": "quarantined",
+      "verified_state": null
+    },
+    {
+      "exported": true,
+      "original_preserved": true,
+      "policy": "checkpoint_and_redo",
+      "replayed": 1,
+      "retained": {
+        "checkpoint_bytes": 49152,
+        "checkpoint_revision": 5,
+        "redo_revisions": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "scenario": "backup_lag_2",
+      "source_confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "status": "rebuilt",
+      "verified_state": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      }
+    },
+    {
+      "exported": true,
+      "original_preserved": true,
+      "policy": "checkpoint_and_redo",
+      "replayed": 1,
+      "retained": {
+        "checkpoint_bytes": 49152,
+        "checkpoint_revision": 5,
+        "redo_revisions": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "scenario": "backup_lag_5",
+      "source_confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "status": "rebuilt",
+      "verified_state": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      }
+    },
+    {
+      "exported": true,
+      "original_preserved": true,
+      "policy": "checkpoint_and_redo",
+      "replayed": 1,
+      "retained": {
+        "checkpoint_bytes": 49152,
+        "checkpoint_revision": 5,
+        "redo_revisions": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "scenario": "same_revision_divergence",
+      "source_confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "status": "rebuilt",
+      "verified_state": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      }
+    },
+    {
+      "exported": true,
+      "original_preserved": true,
+      "policy": "checkpoint_and_redo",
+      "replayed": 1,
+      "retained": {
+        "checkpoint_bytes": 49152,
+        "checkpoint_revision": 5,
+        "redo_revisions": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "scenario": "unreadable_file",
+      "source_confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "status": "rebuilt",
+      "verified_state": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      }
+    },
+    {
+      "exported": true,
+      "original_preserved": true,
+      "policy": "checkpoint_and_redo",
+      "replayed": 1,
+      "retained": {
+        "checkpoint_bytes": 49152,
+        "checkpoint_revision": 5,
+        "redo_revisions": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "scenario": "provider_absent",
+      "source_confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "status": "rebuilt",
+      "verified_state": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      }
+    }
+  ],
+  "redo_capacity": 4,
+  "schema": "resumecert-authority-checkpoint-v1"
+}
