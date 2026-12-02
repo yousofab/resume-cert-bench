@@ -36,6 +36,8 @@
 
 - [Witnessed checkpoint](AUTHORITY_CHECKPOINT_V1.md) compares offline rebuild from a sealed SQLite image with bounded redo in five paired conditions and four publication or retained-data fault runs.
 
+- [Overlapping checkpoint coverage](OVERLAPPING_CHECKPOINTS_V1.md) derives the sealing interval for two usable generations under a fixed redo limit and compares three policies across 24 matched runs.
+
 ## Planned study
 
 | Stage | Work | Exit criterion |
