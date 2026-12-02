@@ -84,6 +84,10 @@ The [bounded redo study](docs/research/AUTHORITY_REDO_CHAIN_V1.md) compares the 
 
 The [witnessed checkpoint study](docs/research/AUTHORITY_CHECKPOINT_V1.md) holds the four-record redo window constant and adds one sealed SQLite image. It reconstructs a new provider file in five paired fault conditions and tests process exit before and after publication.
 
+## Recovering when the newest checkpoint is damaged
+
+The [overlapping checkpoint study](docs/research/OVERLAPPING_CHECKPOINTS_V1.md) compares one image, two images at the original cadence, and two images with redo coverage at every head after warm-up. With the same four-record window, overlapping retention recovered in five of eight conditions compared with two for either control.
+
 ## Reproduce
 
 Python 3.12 is used for repository verification. No API key, GPU, or package installation is needed.
@@ -109,6 +113,7 @@ python scripts/run_authority_rollback.py --check results/authority_rollback_v1.j
 python scripts/run_witness_redo.py --check results/witness_redo_v1.json
 python scripts/run_authority_redo_chain.py --check results/authority_redo_chain_v1.json
 python scripts/run_authority_checkpoint.py --check results/authority_checkpoint_v1.json
+python scripts/run_overlapping_checkpoints.py --check results/overlapping_checkpoints_v1.json
 ```
 
 GitHub Actions runs the reproduction and unit checks. The artifact check preserves the recorded witness and the proposal and institutional mark digests; the simulator checks cover the read budget and evidence verification.

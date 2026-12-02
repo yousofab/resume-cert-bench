@@ -1,0 +1,598 @@
+{
+  "redo_capacity": 4,
+  "runs": [
+    {
+      "failure": null,
+      "policy": "single_checkpoint",
+      "replayed": 1,
+      "retained_before_fault": {
+        "checkpoint_bytes": 49152,
+        "checkpoint_revisions": [
+          5
+        ],
+        "redo_revisions": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "scenario": "healthy",
+      "selected_checkpoint": 5,
+      "source_confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "verified_state": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      }
+    },
+    {
+      "failure": "no checkpoint for the pinned provider",
+      "policy": "single_checkpoint",
+      "replayed": 0,
+      "retained_before_fault": {
+        "checkpoint_bytes": 49152,
+        "checkpoint_revisions": [
+          5
+        ],
+        "redo_revisions": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "scenario": "latest_missing",
+      "selected_checkpoint": null,
+      "source_confirmations": [],
+      "verified_state": null
+    },
+    {
+      "failure": "checkpoint bytes differ from their witness digest",
+      "policy": "single_checkpoint",
+      "replayed": 0,
+      "retained_before_fault": {
+        "checkpoint_bytes": 49152,
+        "checkpoint_revisions": [
+          5
+        ],
+        "redo_revisions": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "scenario": "latest_bitflip",
+      "selected_checkpoint": null,
+      "source_confirmations": [],
+      "verified_state": null
+    },
+    {
+      "failure": "checkpoint image differs from its witnessed state",
+      "policy": "single_checkpoint",
+      "replayed": 0,
+      "retained_before_fault": {
+        "checkpoint_bytes": 49152,
+        "checkpoint_revisions": [
+          5
+        ],
+        "redo_revisions": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "scenario": "latest_logically_wrong",
+      "selected_checkpoint": null,
+      "source_confirmations": [],
+      "verified_state": null
+    },
+    {
+      "failure": "checkpoint bytes differ from their witness digest",
+      "policy": "single_checkpoint",
+      "replayed": 0,
+      "retained_before_fault": {
+        "checkpoint_bytes": 49152,
+        "checkpoint_revisions": [
+          5
+        ],
+        "redo_revisions": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "scenario": "both_damaged",
+      "selected_checkpoint": null,
+      "source_confirmations": [],
+      "verified_state": null
+    },
+    {
+      "failure": "redo chain is incomplete",
+      "policy": "single_checkpoint",
+      "replayed": 0,
+      "retained_before_fault": {
+        "checkpoint_bytes": 49152,
+        "checkpoint_revisions": [
+          5
+        ],
+        "redo_revisions": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "scenario": "shared_redo_missing",
+      "selected_checkpoint": null,
+      "source_confirmations": [],
+      "verified_state": null
+    },
+    {
+      "failure": null,
+      "policy": "single_checkpoint",
+      "replayed": 1,
+      "retained_before_fault": {
+        "checkpoint_bytes": 49152,
+        "checkpoint_revisions": [
+          5
+        ],
+        "redo_revisions": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "scenario": "older_prefix_missing_with_good_latest",
+      "selected_checkpoint": 5,
+      "source_confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "verified_state": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      }
+    },
+    {
+      "failure": "checkpoint bytes differ from their witness digest",
+      "policy": "single_checkpoint",
+      "replayed": 0,
+      "retained_before_fault": {
+        "checkpoint_bytes": 49152,
+        "checkpoint_revisions": [
+          5
+        ],
+        "redo_revisions": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "scenario": "older_prefix_missing_with_bad_latest",
+      "selected_checkpoint": null,
+      "source_confirmations": [],
+      "verified_state": null
+    },
+    {
+      "failure": null,
+      "policy": "two_at_original_cadence",
+      "replayed": 1,
+      "retained_before_fault": {
+        "checkpoint_bytes": 98304,
+        "checkpoint_revisions": [
+          1,
+          5
+        ],
+        "redo_revisions": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "scenario": "healthy",
+      "selected_checkpoint": 5,
+      "source_confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "verified_state": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      }
+    },
+    {
+      "failure": "candidate is outside the redo window or has divergent content",
+      "policy": "two_at_original_cadence",
+      "replayed": 0,
+      "retained_before_fault": {
+        "checkpoint_bytes": 98304,
+        "checkpoint_revisions": [
+          1,
+          5
+        ],
+        "redo_revisions": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "scenario": "latest_missing",
+      "selected_checkpoint": null,
+      "source_confirmations": [],
+      "verified_state": null
+    },
+    {
+      "failure": "checkpoint bytes differ from their witness digest",
+      "policy": "two_at_original_cadence",
+      "replayed": 0,
+      "retained_before_fault": {
+        "checkpoint_bytes": 98304,
+        "checkpoint_revisions": [
+          1,
+          5
+        ],
+        "redo_revisions": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "scenario": "latest_bitflip",
+      "selected_checkpoint": null,
+      "source_confirmations": [],
+      "verified_state": null
+    },
+    {
+      "failure": "checkpoint image differs from its witnessed state",
+      "policy": "two_at_original_cadence",
+      "replayed": 0,
+      "retained_before_fault": {
+        "checkpoint_bytes": 98304,
+        "checkpoint_revisions": [
+          1,
+          5
+        ],
+        "redo_revisions": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "scenario": "latest_logically_wrong",
+      "selected_checkpoint": null,
+      "source_confirmations": [],
+      "verified_state": null
+    },
+    {
+      "failure": "checkpoint bytes differ from their witness digest",
+      "policy": "two_at_original_cadence",
+      "replayed": 0,
+      "retained_before_fault": {
+        "checkpoint_bytes": 98304,
+        "checkpoint_revisions": [
+          1,
+          5
+        ],
+        "redo_revisions": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "scenario": "both_damaged",
+      "selected_checkpoint": null,
+      "source_confirmations": [],
+      "verified_state": null
+    },
+    {
+      "failure": "redo chain is incomplete",
+      "policy": "two_at_original_cadence",
+      "replayed": 0,
+      "retained_before_fault": {
+        "checkpoint_bytes": 98304,
+        "checkpoint_revisions": [
+          1,
+          5
+        ],
+        "redo_revisions": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "scenario": "shared_redo_missing",
+      "selected_checkpoint": null,
+      "source_confirmations": [],
+      "verified_state": null
+    },
+    {
+      "failure": null,
+      "policy": "two_at_original_cadence",
+      "replayed": 1,
+      "retained_before_fault": {
+        "checkpoint_bytes": 98304,
+        "checkpoint_revisions": [
+          1,
+          5
+        ],
+        "redo_revisions": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "scenario": "older_prefix_missing_with_good_latest",
+      "selected_checkpoint": 5,
+      "source_confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "verified_state": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      }
+    },
+    {
+      "failure": "checkpoint bytes differ from their witness digest",
+      "policy": "two_at_original_cadence",
+      "replayed": 0,
+      "retained_before_fault": {
+        "checkpoint_bytes": 98304,
+        "checkpoint_revisions": [
+          1,
+          5
+        ],
+        "redo_revisions": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "scenario": "older_prefix_missing_with_bad_latest",
+      "selected_checkpoint": null,
+      "source_confirmations": [],
+      "verified_state": null
+    },
+    {
+      "failure": null,
+      "policy": "two_with_overlap",
+      "replayed": 1,
+      "retained_before_fault": {
+        "checkpoint_bytes": 98304,
+        "checkpoint_revisions": [
+          3,
+          5
+        ],
+        "redo_revisions": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "scenario": "healthy",
+      "selected_checkpoint": 5,
+      "source_confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "verified_state": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      }
+    },
+    {
+      "failure": null,
+      "policy": "two_with_overlap",
+      "replayed": 3,
+      "retained_before_fault": {
+        "checkpoint_bytes": 98304,
+        "checkpoint_revisions": [
+          3,
+          5
+        ],
+        "redo_revisions": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "scenario": "latest_missing",
+      "selected_checkpoint": 3,
+      "source_confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "verified_state": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      }
+    },
+    {
+      "failure": null,
+      "policy": "two_with_overlap",
+      "replayed": 3,
+      "retained_before_fault": {
+        "checkpoint_bytes": 98304,
+        "checkpoint_revisions": [
+          3,
+          5
+        ],
+        "redo_revisions": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "scenario": "latest_bitflip",
+      "selected_checkpoint": 3,
+      "source_confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "verified_state": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      }
+    },
+    {
+      "failure": null,
+      "policy": "two_with_overlap",
+      "replayed": 3,
+      "retained_before_fault": {
+        "checkpoint_bytes": 98304,
+        "checkpoint_revisions": [
+          3,
+          5
+        ],
+        "redo_revisions": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "scenario": "latest_logically_wrong",
+      "selected_checkpoint": 3,
+      "source_confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "verified_state": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      }
+    },
+    {
+      "failure": "checkpoint bytes differ from their witness digest",
+      "policy": "two_with_overlap",
+      "replayed": 0,
+      "retained_before_fault": {
+        "checkpoint_bytes": 98304,
+        "checkpoint_revisions": [
+          3,
+          5
+        ],
+        "redo_revisions": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "scenario": "both_damaged",
+      "selected_checkpoint": null,
+      "source_confirmations": [],
+      "verified_state": null
+    },
+    {
+      "failure": "redo chain is incomplete",
+      "policy": "two_with_overlap",
+      "replayed": 0,
+      "retained_before_fault": {
+        "checkpoint_bytes": 98304,
+        "checkpoint_revisions": [
+          3,
+          5
+        ],
+        "redo_revisions": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "scenario": "shared_redo_missing",
+      "selected_checkpoint": null,
+      "source_confirmations": [],
+      "verified_state": null
+    },
+    {
+      "failure": null,
+      "policy": "two_with_overlap",
+      "replayed": 1,
+      "retained_before_fault": {
+        "checkpoint_bytes": 98304,
+        "checkpoint_revisions": [
+          3,
+          5
+        ],
+        "redo_revisions": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "scenario": "older_prefix_missing_with_good_latest",
+      "selected_checkpoint": 5,
+      "source_confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "verified_state": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      }
+    },
+    {
+      "failure": "checkpoint bytes differ from their witness digest",
+      "policy": "two_with_overlap",
+      "replayed": 0,
+      "retained_before_fault": {
+        "checkpoint_bytes": 98304,
+        "checkpoint_revisions": [
+          3,
+          5
+        ],
+        "redo_revisions": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "scenario": "older_prefix_missing_with_bad_latest",
+      "selected_checkpoint": null,
+      "source_confirmations": [],
+      "verified_state": null
+    }
+  ],
+  "schema": "resumecert-overlapping-checkpoints-v1"
+}
