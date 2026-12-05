@@ -1,0 +1,155 @@
+{
+  "runs": [
+    {
+      "failure": null,
+      "policy": "live_witness",
+      "published_revision": 6,
+      "scenario": "healthy",
+      "source_confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "verified_state": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      }
+    },
+    {
+      "failure": "independent witness unavailable",
+      "policy": "live_witness",
+      "published_revision": null,
+      "scenario": "both_live_files_missing",
+      "source_confirmations": [],
+      "verified_state": null
+    },
+    {
+      "failure": null,
+      "policy": "live_witness",
+      "published_revision": 3,
+      "scenario": "joint_rollback",
+      "source_confirmations": [],
+      "verified_state": {
+        "digest": "3526e62239c8103428d6a4e5a0b2d2c3561968fbebbdf24fa48c9d9bedd829d0",
+        "effects": 1,
+        "retirements": 1,
+        "revision": 3
+      }
+    },
+    {
+      "failure": "redo chain is incomplete",
+      "policy": "live_witness",
+      "published_revision": null,
+      "scenario": "shared_redo_missing",
+      "source_confirmations": [],
+      "verified_state": null
+    },
+    {
+      "failure": "independent witness unavailable",
+      "policy": "live_witness",
+      "published_revision": null,
+      "scenario": "stale_bundle_substitution",
+      "source_confirmations": [],
+      "verified_state": null
+    },
+    {
+      "failure": "independent witness unavailable",
+      "policy": "live_witness",
+      "published_revision": null,
+      "scenario": "corrupted_bundle",
+      "source_confirmations": [],
+      "verified_state": null
+    },
+    {
+      "failure": null,
+      "policy": "independently_pinned_bundle",
+      "published_revision": 6,
+      "scenario": "healthy",
+      "source_confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "verified_state": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      }
+    },
+    {
+      "failure": null,
+      "policy": "independently_pinned_bundle",
+      "published_revision": 6,
+      "scenario": "both_live_files_missing",
+      "source_confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "verified_state": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      }
+    },
+    {
+      "failure": null,
+      "policy": "independently_pinned_bundle",
+      "published_revision": 6,
+      "scenario": "joint_rollback",
+      "source_confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "verified_state": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      }
+    },
+    {
+      "failure": null,
+      "policy": "independently_pinned_bundle",
+      "published_revision": 6,
+      "scenario": "shared_redo_missing",
+      "source_confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "verified_state": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      }
+    },
+    {
+      "failure": "bundle bytes do not match the independent anchor",
+      "policy": "independently_pinned_bundle",
+      "published_revision": null,
+      "scenario": "stale_bundle_substitution",
+      "source_confirmations": [],
+      "verified_state": null
+    },
+    {
+      "failure": "bundle bytes do not match the independent anchor",
+      "policy": "independently_pinned_bundle",
+      "published_revision": null,
+      "scenario": "corrupted_bundle",
+      "source_confirmations": [],
+      "verified_state": null
+    }
+  ],
+  "schema": "resumecert-pinned-recovery-bundle-v1",
+  "sizes": {
+    "anchor_bytes": 257,
+    "bundle_bytes": 49152
+  },
+  "stale_anchor_control": {
+    "earlier_anchor": 3,
+    "expected_latest": 6,
+    "published_revision": 3
+  }
+}

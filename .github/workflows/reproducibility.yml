@@ -71,3 +71,5 @@ jobs:
         run: python scripts/run_authority_checkpoint.py --check results/authority_checkpoint_v1.json
       - name: Reproduce overlapping checkpoint coverage and fallback failures
         run: python scripts/run_overlapping_checkpoints.py --check results/overlapping_checkpoints_v1.json
+      - name: Reproduce independently pinned recovery after joint loss and rollback
+        run: python scripts/run_recovery_bundle.py --check results/recovery_bundle_v1.json

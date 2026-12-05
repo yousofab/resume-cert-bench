@@ -38,6 +38,8 @@
 
 - [Overlapping checkpoint coverage](OVERLAPPING_CHECKPOINTS_V1.md) derives the sealing interval for two usable generations under a fixed redo limit and compares three policies across 24 matched runs.
 
+- [Independently pinned recovery bundle](PINNED_RECOVERY_BUNDLE_V1.md) rebuilds the provider and witness together, comparing six paired conditions and a stale-anchor control.
+
 ## Planned study
 
 | Stage | Work | Exit criterion |
