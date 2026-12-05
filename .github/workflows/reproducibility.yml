@@ -73,3 +73,5 @@ jobs:
         run: python scripts/run_overlapping_checkpoints.py --check results/overlapping_checkpoints_v1.json
       - name: Reproduce independently pinned recovery after joint loss and rollback
         run: python scripts/run_recovery_bundle.py --check results/recovery_bundle_v1.json
+      - name: Reproduce monotonic catalog publication and history checks
+        run: python scripts/run_recovery_catalog.py --check results/recovery_catalog_v1.json

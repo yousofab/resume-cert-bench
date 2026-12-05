@@ -48,6 +48,16 @@ def _sha256(path):
         return file_digest(file, "sha256").hexdigest()
 
 
+def _verify_bundle_bytes(image, anchor):
+    if _sha256(image) != anchor.bundle_digest:
+        raise StateMismatch("bundle bytes do not match the independent anchor")
+
+
+def _verify_sqlite_integrity(db):
+    if db.execute("PRAGMA integrity_check").fetchall() != [("ok",)]:
+        raise StateMismatch("bundle failed SQLite integrity check")
+
+
 def export_recovery_bundle(service, destination):
     """Export a self-contained image of the observed witness head to a new file."""
     destination = Path(destination).absolute()
@@ -80,12 +90,10 @@ def restore_recovery_bundle(bundle, anchor, destination):
         image = service.authority.path
         shutil.copyfile(bundle, image)
         image.chmod(0o600)
-        if _sha256(image) != anchor.bundle_digest:
-            raise StateMismatch("bundle bytes do not match the independent anchor")
+        _verify_bundle_bytes(image, anchor)
         with service.authority._connect() as db:
             service._verify_image(db, anchor.revision, anchor.state_digest)
-            if db.execute("PRAGMA integrity_check").fetchall() != [("ok",)]:
-                raise StateMismatch("bundle failed SQLite integrity check")
+            _verify_sqlite_integrity(db)
 
         with closing(connect(service.witness_path)) as witness:
             create_witness(witness)

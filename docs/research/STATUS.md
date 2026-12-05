@@ -40,6 +40,8 @@
 
 - [Independently pinned recovery bundle](PINNED_RECOVERY_BUNDLE_V1.md) rebuilds the provider and witness together, comparing six paired conditions and a stale-anchor control.
 
+- [Recovery catalog](RECOVERY_CATALOG_V1.md) publishes a snapshot and receipt after verified replay from the existing published point. The study compares eight paired conditions and a catalog rollback control.
+
 ## Planned study
 
 | Stage | Work | Exit criterion |

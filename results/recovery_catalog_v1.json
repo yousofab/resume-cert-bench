@@ -1,0 +1,280 @@
+{
+  "catalog_rollback_control": {
+    "catalog_revision": 3,
+    "expected_current": 6,
+    "restored": 3
+  },
+  "redo_capacity": 4,
+  "runs": [
+    {
+      "attempt": "unchanged",
+      "failure": null,
+      "on_original_history": true,
+      "policy": "version_only",
+      "restored": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      },
+      "scenario": "same_head_retry",
+      "source_confirmations": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "attempt": "advanced",
+      "failure": null,
+      "on_original_history": true,
+      "policy": "version_only",
+      "restored": {
+        "digest": "659c8ded95ba4569bff9a0810af1e71b1cb9de8263fbb46773af5dea1daab07e",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 7
+      },
+      "scenario": "next_state",
+      "source_confirmations": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "attempt": "refused",
+      "failure": "catalog revision did not advance",
+      "on_original_history": true,
+      "policy": "version_only",
+      "restored": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      },
+      "scenario": "late_older_state",
+      "source_confirmations": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "attempt": "refused",
+      "failure": "catalog revision did not advance",
+      "on_original_history": true,
+      "policy": "version_only",
+      "restored": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      },
+      "scenario": "equal_revision_fork",
+      "source_confirmations": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "attempt": "advanced",
+      "failure": null,
+      "on_original_history": false,
+      "policy": "version_only",
+      "restored": {
+        "digest": "6f18a0651e4c0c3e9314e8ce3d7e1fb9c5b210ca7f698816e63816517c93ab60",
+        "effects": 1,
+        "retirements": 1,
+        "revision": 7
+      },
+      "scenario": "higher_revision_fork",
+      "source_confirmations": []
+    },
+    {
+      "attempt": "advanced",
+      "failure": null,
+      "on_original_history": true,
+      "policy": "version_only",
+      "restored": {
+        "digest": "9ca7c2e5a069b01e75b780cc4c2e37edccd5946dad285801ad45664db7c85765",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 11
+      },
+      "scenario": "history_pruned",
+      "source_confirmations": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "attempt": "advanced",
+      "failure": null,
+      "on_original_history": true,
+      "policy": "version_only",
+      "restored": {
+        "digest": "96cd0ff6b693066768ad541e7077303ead7abe23264a88050de90195c22393c5",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 8
+      },
+      "scenario": "missing_history_record",
+      "source_confirmations": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "attempt": "refused",
+      "failure": "checkpoint bytes differ from their witness digest",
+      "on_original_history": true,
+      "policy": "version_only",
+      "restored": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      },
+      "scenario": "damaged_live_checkpoints",
+      "source_confirmations": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "attempt": "unchanged",
+      "failure": null,
+      "on_original_history": true,
+      "policy": "verified_history",
+      "restored": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      },
+      "scenario": "same_head_retry",
+      "source_confirmations": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "attempt": "advanced",
+      "failure": null,
+      "on_original_history": true,
+      "policy": "verified_history",
+      "restored": {
+        "digest": "659c8ded95ba4569bff9a0810af1e71b1cb9de8263fbb46773af5dea1daab07e",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 7
+      },
+      "scenario": "next_state",
+      "source_confirmations": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "attempt": "refused",
+      "failure": "candidate is outside the redo window or has divergent content",
+      "on_original_history": true,
+      "policy": "verified_history",
+      "restored": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      },
+      "scenario": "late_older_state",
+      "source_confirmations": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "attempt": "refused",
+      "failure": "candidate is outside the redo window or has divergent content",
+      "on_original_history": true,
+      "policy": "verified_history",
+      "restored": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      },
+      "scenario": "equal_revision_fork",
+      "source_confirmations": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "attempt": "refused",
+      "failure": "redo chain is discontinuous",
+      "on_original_history": true,
+      "policy": "verified_history",
+      "restored": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      },
+      "scenario": "higher_revision_fork",
+      "source_confirmations": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "attempt": "refused",
+      "failure": "candidate is outside the redo window or has divergent content",
+      "on_original_history": true,
+      "policy": "verified_history",
+      "restored": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      },
+      "scenario": "history_pruned",
+      "source_confirmations": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "attempt": "refused",
+      "failure": "redo chain is incomplete",
+      "on_original_history": true,
+      "policy": "verified_history",
+      "restored": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      },
+      "scenario": "missing_history_record",
+      "source_confirmations": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "attempt": "advanced",
+      "failure": null,
+      "on_original_history": true,
+      "policy": "verified_history",
+      "restored": {
+        "digest": "659c8ded95ba4569bff9a0810af1e71b1cb9de8263fbb46773af5dea1daab07e",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 7
+      },
+      "scenario": "damaged_live_checkpoints",
+      "source_confirmations": [
+        "confirmed",
+        "confirmed"
+      ]
+    }
+  ],
+  "schema": "resumecert-recovery-catalog-v1"
+}
