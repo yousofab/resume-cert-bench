@@ -64,6 +64,10 @@
 
 در [مطالعهٔ دو نسل هم‌پوشان](docs/research/OVERLAPPING_CHECKPOINTS_V1_FA.md)، زمان‌بندی ثبت تصویر با سقف چهار رکورد هماهنگ شد. این روش در پنج وضعیت از هشت وضعیت بازیابی شد. هر یک از دو روش مقایسه در دو وضعیت بازیابی شدند.
 
+## بازیابی پس از خرابی هم‌زمان مقصد و شاهد
+
+در [مطالعهٔ بسته و رسید مستقل](docs/research/PINNED_RECOVERY_BUNDLE_V1_FA.md)، تصویر کامل مرجع و رسید آن جدا نگهداری شدند. بازسازی مقصد و شاهد تازه، خرابی هم‌زمان و جایگزینی بستهٔ قدیمی را پوشش داد.
+
 ## منابع و بازتولید
 
 - [طرح پژوهش](docs/research/RESEARCH_PROTOCOL_FA.md)
@@ -101,4 +105,5 @@ python scripts/run_witness_redo.py --check results/witness_redo_v1.json
 python scripts/run_authority_redo_chain.py --check results/authority_redo_chain_v1.json
 python scripts/run_authority_checkpoint.py --check results/authority_checkpoint_v1.json
 python scripts/run_overlapping_checkpoints.py --check results/overlapping_checkpoints_v1.json
+python scripts/run_recovery_bundle.py --check results/recovery_bundle_v1.json
 ```

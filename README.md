@@ -88,6 +88,10 @@ The [witnessed checkpoint study](docs/research/AUTHORITY_CHECKPOINT_V1.md) holds
 
 The [overlapping checkpoint study](docs/research/OVERLAPPING_CHECKPOINTS_V1.md) compares one image, two images at the original cadence, and two images with redo coverage at every head after warm-up. With the same four-record window, overlapping retention recovered in five of eight conditions compared with two for either control.
 
+## Recovering after joint witness and provider loss
+
+The [pinned recovery bundle study](docs/research/PINNED_RECOVERY_BUNDLE_V1.md) exports a complete provider image and a separately retained receipt. It reconstructs a new provider and witness pair at the pinned revision and tests common loss, joint rollback and stale archive substitution.
+
 ## Reproduce
 
 Python 3.12 is used for repository verification. No API key, GPU, or package installation is needed.
@@ -114,6 +118,7 @@ python scripts/run_witness_redo.py --check results/witness_redo_v1.json
 python scripts/run_authority_redo_chain.py --check results/authority_redo_chain_v1.json
 python scripts/run_authority_checkpoint.py --check results/authority_checkpoint_v1.json
 python scripts/run_overlapping_checkpoints.py --check results/overlapping_checkpoints_v1.json
+python scripts/run_recovery_bundle.py --check results/recovery_bundle_v1.json
 ```
 
 GitHub Actions runs the reproduction and unit checks. The artifact check preserves the recorded witness and the proposal and institutional mark digests; the simulator checks cover the read budget and evidence verification.
