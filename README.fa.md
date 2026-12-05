@@ -68,6 +68,10 @@
 
 در [مطالعهٔ بسته و رسید مستقل](docs/research/PINNED_RECOVERY_BUNDLE_V1_FA.md)، تصویر کامل مرجع و رسید آن جدا نگهداری شدند. بازسازی مقصد و شاهد تازه، خرابی هم‌زمان و جایگزینی بستهٔ قدیمی را پوشش داد.
 
+## انتشار آخرین نقطهٔ بازیابی با بررسی تاریخچه
+
+در [مطالعهٔ فهرست مستقل بازیابی](docs/research/RECOVERY_CATALOG_V1_FA.md)، انتشار نسخهٔ تازه به بازاجرا از تصویر قبلی وابسته شد. آزمایش‌ها شاخهٔ متفاوت با شمارهٔ بالاتر، قطع فرایند ثبت و انتشار دیرهنگام را پوشش می‌دهند.
+
 ## منابع و بازتولید
 
 - [طرح پژوهش](docs/research/RESEARCH_PROTOCOL_FA.md)
@@ -106,4 +110,5 @@ python scripts/run_authority_redo_chain.py --check results/authority_redo_chain_
 python scripts/run_authority_checkpoint.py --check results/authority_checkpoint_v1.json
 python scripts/run_overlapping_checkpoints.py --check results/overlapping_checkpoints_v1.json
 python scripts/run_recovery_bundle.py --check results/recovery_bundle_v1.json
+python scripts/run_recovery_catalog.py --check results/recovery_catalog_v1.json
 ```
