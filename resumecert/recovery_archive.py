@@ -1,0 +1,133 @@
+"""Publish verified recovery images to replicas under an independent watermark."""
+from dataclasses import dataclass
+from itertools import combinations
+import os
+from pathlib import Path
+import shutil
+from tempfile import TemporaryDirectory
+
+from .archive_transfer import write_transaction
+from .recovery_bundle import _verify_bundle_bytes, export_recovery_bundle, restore_recovery_bundle
+from .recovery_catalog import _advance_bundle, _anchor_from_columns, _connect_recovery_store
+from .witnessed_authority import StateMismatch
+
+
+def create_recovery_watermark(db):
+    """Provision the separate, metadata-only recovery database."""
+    db.executescript("""
+        CREATE TABLE recovery_watermarks (
+            provider_id TEXT NOT NULL, store_id TEXT NOT NULL, revision INTEGER NOT NULL,
+            state_digest TEXT NOT NULL, bundle_digest TEXT NOT NULL, capacity INTEGER NOT NULL,
+            PRIMARY KEY (provider_id, store_id)
+        ) WITHOUT ROWID;
+        CREATE TRIGGER recovery_watermark_forward_only BEFORE UPDATE ON recovery_watermarks
+        WHEN NEW.provider_id != OLD.provider_id OR NEW.store_id != OLD.store_id
+             OR NEW.revision <= OLD.revision
+        BEGIN SELECT RAISE(ABORT, 'recovery watermark must advance'); END;
+        CREATE TRIGGER recovery_watermark_retained BEFORE DELETE ON recovery_watermarks
+        BEGIN SELECT RAISE(ABORT, 'recovery watermark is retained'); END;
+    """)
+
+
+def _read_anchor(db, identity):
+    row = db.execute("""
+        SELECT revision, state_digest, bundle_digest, capacity
+        FROM recovery_watermarks WHERE provider_id=? AND store_id=?
+    """, identity).fetchone()
+    return None if row is None else _anchor_from_columns(identity, row)
+
+
+def _object_path(root, anchor):
+    return root / f"{anchor.bundle_digest}.sqlite3"
+
+
+def _install_replica(root, image, anchor):
+    """Create by content hash, verify any existing copy, and sync before publication."""
+    target = _object_path(root, anchor)
+    with TemporaryDirectory(dir=root) as work:
+        draft = Path(work) / "bundle.sqlite3"
+        shutil.copyfile(image, draft)
+        draft.chmod(0o600)
+        _verify_bundle_bytes(draft, anchor)
+        with draft.open("rb") as file:
+            os.fsync(file.fileno())
+        try:
+            os.link(draft, target)
+        except FileExistsError:
+            _verify_bundle_bytes(target, anchor)
+            with target.open("rb") as file:
+                os.fsync(file.fileno())
+        directory = os.open(root, os.O_RDONLY | os.O_DIRECTORY)
+        try:
+            os.fsync(directory)
+        finally:
+            os.close(directory)
+
+
+@dataclass(frozen=True, slots=True)
+class ReplicatedRecoveryArchive:
+    watermark: Path
+    replicas: tuple[Path, ...]
+
+    def __post_init__(self):
+        watermark = Path(self.watermark).resolve()
+        replicas = tuple(Path(root).resolve() for root in self.replicas)
+        if not replicas or any(watermark.is_relative_to(root) for root in replicas):
+            raise ValueError("the watermark and nonempty replica set require separate paths")
+        if any(a.is_relative_to(b) or b.is_relative_to(a) for a, b in combinations(replicas, 2)):
+            raise ValueError("replica directories must be distinct and non-nested")
+        object.__setattr__(self, "watermark", watermark)
+        object.__setattr__(self, "replicas", replicas)
+
+    def _connect(self):
+        return _connect_recovery_store(self.watermark, "independent recovery watermark")
+
+    def _copy_current(self, anchor, image):
+        for root in self.replicas:
+            try:
+                shutil.copyfile(_object_path(root, anchor), image)
+                _verify_bundle_bytes(image, anchor)
+            except (OSError, StateMismatch):
+                continue
+            return
+        raise StateMismatch("no archive replica matches the independent watermark")
+
+    def publish(self, service):
+        """Verify history, persist every configured replica, then advance the watermark."""
+        live = (Path(service.authority.path).resolve(), Path(service.witness_path).resolve())
+        if self.watermark in live or any(p.is_relative_to(root) for p in live for root in self.replicas):
+            raise ValueError("live data paths must be separate from recovery storage")
+        with self._connect() as db:
+            observed = _read_anchor(db, service._identity)
+        with TemporaryDirectory() as work:
+            image = Path(work) / "bundle.sqlite3"
+            if observed is None:
+                proposed = export_recovery_bundle(service, image)
+            else:
+                self._copy_current(observed, image)
+                proposed = _advance_bundle(service, image, observed)
+            for root in self.replicas:
+                _install_replica(root, image, proposed)
+            with self._connect() as db, write_transaction(db):
+                if _read_anchor(db, service._identity) != observed:
+                    raise StateMismatch("watermark advanced during publication, retry from its current head")
+                if proposed == observed:
+                    return proposed
+                db.execute("""
+                    INSERT INTO recovery_watermarks VALUES (?, ?, ?, ?, ?, ?)
+                    ON CONFLICT(provider_id, store_id) DO UPDATE SET
+                        revision=excluded.revision, state_digest=excluded.state_digest,
+                        bundle_digest=excluded.bundle_digest, capacity=excluded.capacity
+                """, (*service._identity, proposed.revision, proposed.state_digest,
+                      proposed.bundle_digest, proposed.capacity))
+        return proposed
+
+    def restore_latest(self, provider_id, store_id, destination):
+        """Restore only the point named by the independent watermark."""
+        with self._connect() as db, write_transaction(db), TemporaryDirectory() as work:
+            anchor = _read_anchor(db, (provider_id, store_id))
+            if anchor is None:
+                raise StateMismatch("recovery watermark has no head for this authority")
+            image = Path(work) / "bundle.sqlite3"
+            self._copy_current(anchor, image)
+            return restore_recovery_bundle(image, anchor, destination)

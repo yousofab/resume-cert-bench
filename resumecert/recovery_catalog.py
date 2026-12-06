@@ -32,6 +32,13 @@ def create_recovery_catalog(db):
     """)
 
 
+def _anchor_from_columns(identity, columns):
+    try:
+        return RecoveryAnchor(*identity, *columns)
+    except ValueError as error:
+        raise StateMismatch("recovery catalog contains an invalid anchor") from error
+
+
 def _read(db, identity):
     row = db.execute("""
         SELECT revision, state_digest, bundle_digest, capacity, image
@@ -39,17 +46,14 @@ def _read(db, identity):
     """, identity).fetchone()
     if row is None:
         return None
-    revision, state, digest, capacity, image = row
-    try:
-        anchor = RecoveryAnchor(*identity, revision, state, digest, capacity)
-    except ValueError as error:
-        raise StateMismatch("recovery catalog contains an invalid anchor") from error
+    *columns, image = row
+    anchor = _anchor_from_columns(identity, columns)
     if type(image) is not bytes:
         raise StateMismatch("recovery catalog contains an invalid bundle")
     return anchor, image
 
 
-def _advance_bundle(service, image, anchor, previous_image):
+def _advance_bundle(service, image, anchor):
     """Prove continuity by replaying the witnessed transitions from the catalog image."""
     with service._witness() as witness:
         witness.execute("BEGIN")
@@ -59,7 +63,6 @@ def _advance_bundle(service, image, anchor, previous_image):
         finally:
             witness.execute("ROLLBACK")
 
-    image.write_bytes(previous_image)
     _verify_bundle_bytes(image, anchor)
     provider = ProviderAuthority(image, *service._identity)
     with provider._connect() as db, write_transaction(db):
@@ -72,20 +75,24 @@ def _advance_bundle(service, image, anchor, previous_image):
     return RecoveryAnchor(*service._identity, *head, _sha256(image), service.capacity)
 
 
+@contextmanager
+def _connect_recovery_store(path, description):
+    uri = Path(path).resolve().as_uri() + "?mode=rw"
+    try:
+        db = sqlite3.connect(uri, uri=True, autocommit=True, timeout=5)
+    except sqlite3.Error as error:
+        raise AuthorityUnavailable(f"{description} unavailable") from error
+    with closing(db):
+        db.execute("PRAGMA synchronous=FULL")
+        yield db
+
+
 @dataclass(frozen=True, slots=True)
 class RecoveryCatalog:
     path: Path
 
-    @contextmanager
     def _connect(self):
-        uri = Path(self.path).resolve().as_uri() + "?mode=rw"
-        try:
-            db = sqlite3.connect(uri, uri=True, autocommit=True, timeout=5)
-        except sqlite3.Error as error:
-            raise AuthorityUnavailable("independent recovery catalog unavailable") from error
-        with closing(db):
-            db.execute("PRAGMA synchronous=FULL")
-            yield db
+        return _connect_recovery_store(self.path, "independent recovery catalog")
 
     def publish(self, service):
         """Install the bootstrap image or a verified successor in one catalog commit."""
@@ -99,7 +106,9 @@ class RecoveryCatalog:
             if observed is None:
                 proposed = export_recovery_bundle(service, image)
             else:
-                proposed = _advance_bundle(service, image, *observed)
+                previous, content = observed
+                image.write_bytes(content)
+                proposed = _advance_bundle(service, image, previous)
             with self._connect() as db, write_transaction(db):
                 if _read(db, service._identity) != observed:
                     raise StateMismatch("catalog advanced during publication, retry from its current head")

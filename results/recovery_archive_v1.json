@@ -1,0 +1,219 @@
+{
+  "runs": [
+    {
+      "confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "failure": null,
+      "policy": "inline_catalog",
+      "restored": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      },
+      "scenario": "healthy"
+    },
+    {
+      "confirmations": [],
+      "failure": "independent recovery catalog unavailable",
+      "policy": "inline_catalog",
+      "restored": null,
+      "scenario": "primary_missing"
+    },
+    {
+      "confirmations": [],
+      "failure": null,
+      "policy": "inline_catalog",
+      "restored": {
+        "digest": "3526e62239c8103428d6a4e5a0b2d2c3561968fbebbdf24fa48c9d9bedd829d0",
+        "effects": 1,
+        "retirements": 1,
+        "revision": 3
+      },
+      "scenario": "primary_rolled_back"
+    },
+    {
+      "confirmations": [],
+      "failure": "bundle bytes do not match the independent anchor",
+      "policy": "inline_catalog",
+      "restored": null,
+      "scenario": "primary_corrupt"
+    },
+    {
+      "confirmations": [],
+      "failure": null,
+      "policy": "inline_catalog",
+      "restored": {
+        "digest": "3526e62239c8103428d6a4e5a0b2d2c3561968fbebbdf24fa48c9d9bedd829d0",
+        "effects": 1,
+        "retirements": 1,
+        "revision": 3
+      },
+      "scenario": "all_rolled_back"
+    },
+    {
+      "confirmations": [],
+      "failure": "independent recovery catalog unavailable",
+      "policy": "inline_catalog",
+      "restored": null,
+      "scenario": "all_missing"
+    },
+    {
+      "confirmations": [],
+      "failure": "independent recovery catalog unavailable",
+      "policy": "inline_catalog",
+      "restored": null,
+      "scenario": "freshness_unavailable"
+    },
+    {
+      "confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "failure": null,
+      "policy": "anchored_one_copy",
+      "restored": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      },
+      "scenario": "healthy"
+    },
+    {
+      "confirmations": [],
+      "failure": "no archive replica matches the independent watermark",
+      "policy": "anchored_one_copy",
+      "restored": null,
+      "scenario": "primary_missing"
+    },
+    {
+      "confirmations": [],
+      "failure": "no archive replica matches the independent watermark",
+      "policy": "anchored_one_copy",
+      "restored": null,
+      "scenario": "primary_rolled_back"
+    },
+    {
+      "confirmations": [],
+      "failure": "no archive replica matches the independent watermark",
+      "policy": "anchored_one_copy",
+      "restored": null,
+      "scenario": "primary_corrupt"
+    },
+    {
+      "confirmations": [],
+      "failure": "no archive replica matches the independent watermark",
+      "policy": "anchored_one_copy",
+      "restored": null,
+      "scenario": "all_rolled_back"
+    },
+    {
+      "confirmations": [],
+      "failure": "no archive replica matches the independent watermark",
+      "policy": "anchored_one_copy",
+      "restored": null,
+      "scenario": "all_missing"
+    },
+    {
+      "confirmations": [],
+      "failure": "independent recovery watermark unavailable",
+      "policy": "anchored_one_copy",
+      "restored": null,
+      "scenario": "freshness_unavailable"
+    },
+    {
+      "confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "failure": null,
+      "policy": "anchored_two_copies",
+      "restored": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      },
+      "scenario": "healthy"
+    },
+    {
+      "confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "failure": null,
+      "policy": "anchored_two_copies",
+      "restored": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      },
+      "scenario": "primary_missing"
+    },
+    {
+      "confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "failure": null,
+      "policy": "anchored_two_copies",
+      "restored": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      },
+      "scenario": "primary_rolled_back"
+    },
+    {
+      "confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "failure": null,
+      "policy": "anchored_two_copies",
+      "restored": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      },
+      "scenario": "primary_corrupt"
+    },
+    {
+      "confirmations": [],
+      "failure": "no archive replica matches the independent watermark",
+      "policy": "anchored_two_copies",
+      "restored": null,
+      "scenario": "all_rolled_back"
+    },
+    {
+      "confirmations": [],
+      "failure": "no archive replica matches the independent watermark",
+      "policy": "anchored_two_copies",
+      "restored": null,
+      "scenario": "all_missing"
+    },
+    {
+      "confirmations": [],
+      "failure": "independent recovery watermark unavailable",
+      "policy": "anchored_two_copies",
+      "restored": null,
+      "scenario": "freshness_unavailable"
+    }
+  ],
+  "schema": "resumecert-replicated-recovery-archive-v1",
+  "storage": {
+    "latest_copies": 2,
+    "one_image_bytes": 49152,
+    "watermark_rows": 1
+  },
+  "watermark_rollback_control": {
+    "expected_current": 6,
+    "restored": 3
+  }
+}

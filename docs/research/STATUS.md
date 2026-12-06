@@ -42,6 +42,8 @@
 
 - [Recovery catalog](RECOVERY_CATALOG_V1.md) publishes a snapshot and receipt after verified replay from the existing published point. The study compares eight paired conditions and a catalog rollback control.
 
+- [Replicated recovery archive](REPLICATED_RECOVERY_ARCHIVE_V1.md) separates the version receipt from the image stores and compares seven failure conditions under three policies.
+
 ## Planned study
 
 | Stage | Work | Exit criterion |
