@@ -96,6 +96,10 @@ The [pinned recovery bundle study](docs/research/PINNED_RECOVERY_BUNDLE_V1.md) e
 
 The [recovery catalog study](docs/research/RECOVERY_CATALOG_V1.md) advances the independent receipt and bundle together after replaying from the previous published image. Its version-only control exposes a higher-revision fork and its fault tests cover missing redo, delayed publication and interrupted commits.
 
+## Recovering from replicated archives
+
+The [replicated archive study](docs/research/REPLICATED_RECOVERY_ARCHIVE_V1.md) stores the current receipt independently from content-addressed image copies. It verifies recovery after loss, rollback or corruption of the first store and tests interrupted publication.
+
 ## Reproduce
 
 Python 3.12 is used for repository verification. No API key, GPU, or package installation is needed.
@@ -124,6 +128,7 @@ python scripts/run_authority_checkpoint.py --check results/authority_checkpoint_
 python scripts/run_overlapping_checkpoints.py --check results/overlapping_checkpoints_v1.json
 python scripts/run_recovery_bundle.py --check results/recovery_bundle_v1.json
 python scripts/run_recovery_catalog.py --check results/recovery_catalog_v1.json
+python scripts/run_recovery_archive.py --check results/recovery_archive_v1.json
 ```
 
 GitHub Actions runs the reproduction and unit checks. The artifact check preserves the recorded witness and the proposal and institutional mark digests; the simulator checks cover the read budget and evidence verification.

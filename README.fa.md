@@ -72,6 +72,10 @@
 
 در [مطالعهٔ فهرست مستقل بازیابی](docs/research/RECOVERY_CATALOG_V1_FA.md)، انتشار نسخهٔ تازه به بازاجرا از تصویر قبلی وابسته شد. آزمایش‌ها شاخهٔ متفاوت با شمارهٔ بالاتر، قطع فرایند ثبت و انتشار دیرهنگام را پوشش می‌دهند.
 
+## بازیابی از دو مخزن
+
+در [مطالعهٔ مخزن‌های بازیابی](docs/research/REPLICATED_RECOVERY_ARCHIVE_V1_FA.md)، رسیدِ نسخه جدا از تصویرها نگهداری شد. آزمایش، حذف، بازگردانی و خرابی مخزن اول و قطع فرایند پیش از ثبت نسخه را پوشش داد.
+
 ## منابع و بازتولید
 
 - [طرح پژوهش](docs/research/RESEARCH_PROTOCOL_FA.md)
@@ -111,4 +115,5 @@ python scripts/run_authority_checkpoint.py --check results/authority_checkpoint_
 python scripts/run_overlapping_checkpoints.py --check results/overlapping_checkpoints_v1.json
 python scripts/run_recovery_bundle.py --check results/recovery_bundle_v1.json
 python scripts/run_recovery_catalog.py --check results/recovery_catalog_v1.json
+python scripts/run_recovery_archive.py --check results/recovery_archive_v1.json
 ```

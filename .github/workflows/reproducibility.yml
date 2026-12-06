@@ -75,3 +75,5 @@ jobs:
         run: python scripts/run_recovery_bundle.py --check results/recovery_bundle_v1.json
       - name: Reproduce monotonic catalog publication and history checks
         run: python scripts/run_recovery_catalog.py --check results/recovery_catalog_v1.json
+      - name: Reproduce independently anchored recovery replica failures
+        run: python scripts/run_recovery_archive.py --check results/recovery_archive_v1.json
