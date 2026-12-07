@@ -30,7 +30,7 @@ EXPECTED = {
 
 
 class Fixture:
-    def __init__(self, root, policy):
+    def __init__(self, root, policy, *, open_archive=None):
         self.target = root / "ready"
         self.witness = root / "witness.sqlite3"
         self.source = root / "source.sqlite3"
@@ -47,9 +47,12 @@ class Fixture:
             self.replicas = self.replicas[:POLICIES.index(policy)]
             for replica in self.replicas:
                 replica.mkdir()
-            self.archive = archive.ReplicatedRecoveryArchive(self.index, self.replicas)
-            with closing(connect(self.index)) as db:
-                archive.create_recovery_watermark(db)
+            if open_archive is None:
+                self.archive = archive.ReplicatedRecoveryArchive(self.index, self.replicas)
+                with closing(connect(self.index)) as db:
+                    archive.create_recovery_watermark(db)
+            else:
+                self.archive = open_archive(self.index, self.replicas)
 
         with closing(connect(self.witness)) as db:
             witnessed.create_witness(db)

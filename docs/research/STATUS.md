@@ -44,6 +44,8 @@
 
 - [Replicated recovery archive](REPLICATED_RECOVERY_ARCHIVE_V1.md) separates the version receipt from the image stores and compares seven failure conditions under three policies.
 
+- [Redundant recovery watermarks](REDUNDANT_RECOVERY_WATERMARKS_V1.md) tests three independent receipt files with verified read repair across seven paired failure conditions and a common rollback control.
+
 ## Planned study
 
 | Stage | Work | Exit criterion |
