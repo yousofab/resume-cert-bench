@@ -76,6 +76,10 @@
 
 در [مطالعهٔ مخزن‌های بازیابی](docs/research/REPLICATED_RECOVERY_ARCHIVE_V1_FA.md)، رسیدِ نسخه جدا از تصویرها نگهداری شد. آزمایش، حذف، بازگردانی و خرابی مخزن اول و قطع فرایند پیش از ثبت نسخه را پوشش داد.
 
+## بازیابی پس از بازگردانی رسید نسخه
+
+در [مطالعهٔ سه مرجع نسخه](docs/research/REDUNDANT_RECOVERY_WATERMARKS_V1_FA.md)، رسید در سه فایل نگهداری شد. بازیابی با دست‌کم دو فایلِ قابل‌خواندن، تازه‌ترین رسید را می‌سنجد و فایل‌های عقب‌مانده را ترمیم می‌کند.
+
 ## منابع و بازتولید
 
 - [طرح پژوهش](docs/research/RESEARCH_PROTOCOL_FA.md)
@@ -116,4 +120,5 @@ python scripts/run_overlapping_checkpoints.py --check results/overlapping_checkp
 python scripts/run_recovery_bundle.py --check results/recovery_bundle_v1.json
 python scripts/run_recovery_catalog.py --check results/recovery_catalog_v1.json
 python scripts/run_recovery_archive.py --check results/recovery_archive_v1.json
+python scripts/run_recovery_watermarks.py --check results/recovery_watermarks_v1.json
 ```
