@@ -79,3 +79,5 @@ jobs:
         run: python scripts/run_recovery_archive.py --check results/recovery_archive_v1.json
       - name: Reproduce redundant recovery watermark failures and repair
         run: python scripts/run_recovery_watermarks.py --check results/recovery_watermarks_v1.json
+      - name: Reproduce independent recovery journal and correlated receipt rollback
+        run: python scripts/run_recovery_journal.py --check results/recovery_journal_v1.json

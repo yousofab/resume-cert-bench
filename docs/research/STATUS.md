@@ -46,6 +46,8 @@
 
 - [Redundant recovery watermarks](REDUNDANT_RECOVERY_WATERMARKS_V1.md) tests three independent receipt files with verified read repair across seven paired failure conditions and a common rollback control.
 
+- [Independent recovery journal](EXTERNAL_RECOVERY_JOURNAL_V1.md) checks recovery and receipt repair across nine paired conditions, two process-exit boundaries and a rollback control that includes the journal.
+
 ## Planned study
 
 | Stage | Work | Exit criterion |
