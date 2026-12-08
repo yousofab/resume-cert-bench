@@ -1,0 +1,407 @@
+{
+  "complete_rollback_control": {
+    "expected_current": 6,
+    "restored": 3
+  },
+  "runs": [
+    {
+      "after": [
+        6,
+        6,
+        6
+      ],
+      "before": [
+        6,
+        6,
+        6
+      ],
+      "confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "failure": null,
+      "policy": "redundant_receipts",
+      "restored": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      },
+      "scenario": "healthy"
+    },
+    {
+      "after": [
+        3,
+        3,
+        3
+      ],
+      "before": [
+        3,
+        3,
+        3
+      ],
+      "confirmations": [],
+      "failure": null,
+      "policy": "redundant_receipts",
+      "restored": {
+        "digest": "3526e62239c8103428d6a4e5a0b2d2c3561968fbebbdf24fa48c9d9bedd829d0",
+        "effects": 1,
+        "retirements": 1,
+        "revision": 3
+      },
+      "scenario": "all_receipts_rolled_back"
+    },
+    {
+      "after": [
+        null,
+        null,
+        null
+      ],
+      "before": [
+        null,
+        null,
+        null
+      ],
+      "confirmations": [],
+      "failure": "operation requires 2 readable recovery watermarks",
+      "policy": "redundant_receipts",
+      "restored": null,
+      "scenario": "all_receipts_missing"
+    },
+    {
+      "after": [
+        null,
+        null,
+        null
+      ],
+      "before": [
+        null,
+        null,
+        null
+      ],
+      "confirmations": [],
+      "failure": "recovery watermarks have no head for this authority",
+      "policy": "redundant_receipts",
+      "restored": null,
+      "scenario": "all_receipts_empty"
+    },
+    {
+      "after": [
+        3,
+        3,
+        3
+      ],
+      "before": [
+        3,
+        3,
+        3
+      ],
+      "confirmations": [],
+      "failure": null,
+      "policy": "redundant_receipts",
+      "restored": {
+        "digest": "3526e62239c8103428d6a4e5a0b2d2c3561968fbebbdf24fa48c9d9bedd829d0",
+        "effects": 1,
+        "retirements": 1,
+        "revision": 3
+      },
+      "scenario": "all_receipts_rolled_back_and_primary_corrupt"
+    },
+    {
+      "after": [
+        3,
+        3,
+        3
+      ],
+      "before": [
+        3,
+        3,
+        3
+      ],
+      "confirmations": [],
+      "failure": null,
+      "policy": "redundant_receipts",
+      "restored": {
+        "digest": "3526e62239c8103428d6a4e5a0b2d2c3561968fbebbdf24fa48c9d9bedd829d0",
+        "effects": 1,
+        "retirements": 1,
+        "revision": 3
+      },
+      "scenario": "all_receipts_rolled_back_and_latest_images_missing"
+    },
+    {
+      "after": [
+        6,
+        6,
+        6
+      ],
+      "before": [
+        6,
+        6,
+        6
+      ],
+      "confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "failure": null,
+      "policy": "redundant_receipts",
+      "restored": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      },
+      "scenario": "journal_unavailable"
+    },
+    {
+      "after": [
+        6,
+        6,
+        6
+      ],
+      "before": [
+        6,
+        6,
+        6
+      ],
+      "confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "failure": null,
+      "policy": "redundant_receipts",
+      "restored": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      },
+      "scenario": "journal_link_missing"
+    },
+    {
+      "after": [
+        6,
+        6,
+        6
+      ],
+      "before": [
+        6,
+        6,
+        6
+      ],
+      "confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "failure": null,
+      "policy": "redundant_receipts",
+      "restored": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      },
+      "scenario": "journal_rolled_back_alone"
+    },
+    {
+      "after": [
+        6,
+        6,
+        6
+      ],
+      "before": [
+        6,
+        6,
+        6
+      ],
+      "confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "failure": null,
+      "policy": "independent_journal",
+      "restored": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      },
+      "scenario": "healthy"
+    },
+    {
+      "after": [
+        6,
+        6,
+        6
+      ],
+      "before": [
+        3,
+        3,
+        3
+      ],
+      "confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "failure": null,
+      "policy": "independent_journal",
+      "restored": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      },
+      "scenario": "all_receipts_rolled_back"
+    },
+    {
+      "after": [
+        null,
+        null,
+        null
+      ],
+      "before": [
+        null,
+        null,
+        null
+      ],
+      "confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "failure": null,
+      "policy": "independent_journal",
+      "restored": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      },
+      "scenario": "all_receipts_missing"
+    },
+    {
+      "after": [
+        6,
+        6,
+        6
+      ],
+      "before": [
+        null,
+        null,
+        null
+      ],
+      "confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "failure": null,
+      "policy": "independent_journal",
+      "restored": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      },
+      "scenario": "all_receipts_empty"
+    },
+    {
+      "after": [
+        6,
+        6,
+        6
+      ],
+      "before": [
+        3,
+        3,
+        3
+      ],
+      "confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "failure": null,
+      "policy": "independent_journal",
+      "restored": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      },
+      "scenario": "all_receipts_rolled_back_and_primary_corrupt"
+    },
+    {
+      "after": [
+        3,
+        3,
+        3
+      ],
+      "before": [
+        3,
+        3,
+        3
+      ],
+      "confirmations": [],
+      "failure": "no archive replica matches the independent watermark",
+      "policy": "independent_journal",
+      "restored": null,
+      "scenario": "all_receipts_rolled_back_and_latest_images_missing"
+    },
+    {
+      "after": [
+        6,
+        6,
+        6
+      ],
+      "before": [
+        6,
+        6,
+        6
+      ],
+      "confirmations": [],
+      "failure": "independent recovery journal unavailable",
+      "policy": "independent_journal",
+      "restored": null,
+      "scenario": "journal_unavailable"
+    },
+    {
+      "after": [
+        6,
+        6,
+        6
+      ],
+      "before": [
+        6,
+        6,
+        6
+      ],
+      "confirmations": [],
+      "failure": "independent recovery journal has a broken receipt chain",
+      "policy": "independent_journal",
+      "restored": null,
+      "scenario": "journal_link_missing"
+    },
+    {
+      "after": [
+        6,
+        6,
+        6
+      ],
+      "before": [
+        6,
+        6,
+        6
+      ],
+      "confirmations": [],
+      "failure": "local receipt conflicts with the independent recovery journal",
+      "policy": "independent_journal",
+      "restored": null,
+      "scenario": "journal_rolled_back_alone"
+    }
+  ],
+  "schema": "resumecert-external-recovery-journal-v1",
+  "storage": {
+    "image_copies": 2,
+    "journal_bytes": 8192,
+    "journal_rows": 2
+  }
+}

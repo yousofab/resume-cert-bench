@@ -80,6 +80,10 @@
 
 در [مطالعهٔ سه مرجع نسخه](docs/research/REDUNDANT_RECOVERY_WATERMARKS_V1_FA.md)، رسید در سه فایل نگهداری شد. بازیابی با دست‌کم دو فایلِ قابل‌خواندن، تازه‌ترین رسید را می‌سنجد و فایل‌های عقب‌مانده را ترمیم می‌کند.
 
+## بازیابی پس از بازگردانی هم‌زمان رسیدها
+
+در [مطالعهٔ دفتر مستقل بازیابی](docs/research/EXTERNAL_RECOVERY_JOURNAL_V1_FA.md)، رسید هر انتشار بیرون از دامنهٔ بازگردانی فایل‌های محلی ثبت می‌شود. آزمایش، بازیابی آخرین تصویر معتبر پس از بازگردانی یا حذف هر سه رسید و پیامد از دست رفتن خود دفتر را بررسی می‌کند.
+
 ## منابع و بازتولید
 
 - [طرح پژوهش](docs/research/RESEARCH_PROTOCOL_FA.md)
@@ -121,4 +125,5 @@ python scripts/run_recovery_bundle.py --check results/recovery_bundle_v1.json
 python scripts/run_recovery_catalog.py --check results/recovery_catalog_v1.json
 python scripts/run_recovery_archive.py --check results/recovery_archive_v1.json
 python scripts/run_recovery_watermarks.py --check results/recovery_watermarks_v1.json
+python scripts/run_recovery_journal.py --check results/recovery_journal_v1.json
 ```
