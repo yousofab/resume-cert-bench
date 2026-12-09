@@ -2,7 +2,7 @@
 
 **Budgeted evidence for resuming agent workflows after external state changes.**
 
-[فارسی](README.fa.md) · [Research proposal PDF](docs/proposal/ResumeCert_Research_Proposal_FA.pdf) · [Editable proposal](docs/proposal/ResumeCert_Research_Proposal_FA.docx) · [Academic acknowledgments](docs/ACKNOWLEDGMENTS.md)
+[فارسی](README.fa.md) · [Research proposal PDF](docs/proposal/ResumeCert_Research_Proposal_FA.pdf) · [Editable proposal](docs/proposal/ResumeCert_Research_Proposal_FA.docx) · [Academic acknowledgments](docs/ACKNOWLEDGMENTS.md) · [Contributions and AI disclosure](CONTRIBUTORS.md)
 
 An agent can remember the correct next step after an interruption even when that step is no longer allowed. ResumeCert asks which current facts an agent should reread, within a fixed budget, to certify that step as permitted or blocked. If both outcomes remain possible, it defers.
 
@@ -112,6 +112,10 @@ The [independent recovery journal study](docs/research/EXTERNAL_RECOVERY_JOURNAL
 
 The [replicated recovery journal study](docs/research/REPLICATED_RECOVERY_JOURNAL_V1.md) verifies matching history prefixes across three journals. Recovery can continue with two readable journals and repairs shorter histories before returning. The study also enumerates every assignment of current, older and absent states to the three journals after a shared local receipt rollback.
 
+## Recovering after correlated journal rollback
+
+The [portable recovery checkpoint study](docs/research/PORTABLE_RECOVERY_FLOOR_V1.md) uses a separately retained SHA-256 pin to set the minimum acceptable publication history. With the verified image still available, the checkpoint can restore the certified version and repair older journals even after every current journal copy is lost.
+
 ## Reproduce
 
 Python 3.12 is used for repository verification. No API key, GPU, or package installation is needed.
@@ -144,6 +148,7 @@ python scripts/run_recovery_archive.py --check results/recovery_archive_v1.json
 python scripts/run_recovery_watermarks.py --check results/recovery_watermarks_v1.json
 python scripts/run_recovery_journal.py --check results/recovery_journal_v1.json
 python scripts/run_journal_quorum.py --check results/journal_quorum_v1.json
+python scripts/run_recovery_floor.py --check results/recovery_floor_v1.json
 ```
 
 GitHub Actions runs the reproduction and unit checks. The artifact check preserves the recorded witness and the proposal and institutional mark digests; the simulator checks cover the read budget and evidence verification.
