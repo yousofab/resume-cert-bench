@@ -15,7 +15,7 @@ from resumecert.effect_delivery import Notice
 from resumecert.provider_authority import ProviderAuthority, create_authority
 
 
-class JournaledRecoveryArchiveTests(unittest.TestCase):
+class JournalFixture:
     def setUp(self):
         self.root = Path(self.enterContext(TemporaryDirectory()))
         self.authority = ProviderAuthority(self.root / "provider.sqlite3", "primary", "fixture")
@@ -62,6 +62,8 @@ class JournaledRecoveryArchiveTests(unittest.TestCase):
     def restore(self, name):
         return self.archive.restore_latest(*self.service._identity, self.root / name)
 
+
+class JournaledRecoveryArchiveTests(JournalFixture, unittest.TestCase):
     def crash_in_publication(self, after_commit):
         script = """
 import os

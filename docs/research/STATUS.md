@@ -48,6 +48,8 @@
 
 - [Independent recovery journal](EXTERNAL_RECOVERY_JOURNAL_V1.md) checks recovery and receipt repair across nine paired conditions, two process-exit boundaries and a rollback control that includes the journal.
 
+- [Replicated recovery journals](REPLICATED_RECOVERY_JOURNAL_V1.md) restores from compatible journal prefixes in nine paired conditions and 27 file-fault combinations after a shared local receipt rollback.
+
 ## Planned study
 
 | Stage | Work | Exit criterion |

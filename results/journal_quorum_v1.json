@@ -1,0 +1,825 @@
+{
+  "runs": [
+    {
+      "after": {
+        "journals": [
+          6
+        ],
+        "local": [
+          6,
+          6,
+          6
+        ]
+      },
+      "before": {
+        "journals": [
+          6
+        ],
+        "local": [
+          6,
+          6,
+          6
+        ]
+      },
+      "case": "healthy",
+      "confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "failure": null,
+      "policy": "single_journal",
+      "restored": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      }
+    },
+    {
+      "after": {
+        "journals": [
+          null
+        ],
+        "local": [
+          3,
+          3,
+          3
+        ]
+      },
+      "before": {
+        "journals": [
+          null
+        ],
+        "local": [
+          3,
+          3,
+          3
+        ]
+      },
+      "case": "first_journal_missing",
+      "confirmations": [],
+      "failure": "independent recovery journal unavailable",
+      "policy": "single_journal",
+      "restored": null
+    },
+    {
+      "after": {
+        "journals": [
+          3
+        ],
+        "local": [
+          3,
+          3,
+          3
+        ]
+      },
+      "before": {
+        "journals": [
+          3
+        ],
+        "local": [
+          3,
+          3,
+          3
+        ]
+      },
+      "case": "first_journal_rolled_back",
+      "confirmations": [],
+      "failure": null,
+      "policy": "single_journal",
+      "restored": {
+        "digest": "3526e62239c8103428d6a4e5a0b2d2c3561968fbebbdf24fa48c9d9bedd829d0",
+        "effects": 1,
+        "retirements": 1,
+        "revision": 3
+      }
+    },
+    {
+      "after": {
+        "journals": [
+          "broken"
+        ],
+        "local": [
+          3,
+          3,
+          3
+        ]
+      },
+      "before": {
+        "journals": [
+          "broken"
+        ],
+        "local": [
+          3,
+          3,
+          3
+        ]
+      },
+      "case": "first_journal_broken",
+      "confirmations": [],
+      "failure": "independent recovery journal has a broken receipt chain",
+      "policy": "single_journal",
+      "restored": null
+    },
+    {
+      "after": {
+        "journals": [
+          null
+        ],
+        "local": [
+          null,
+          null,
+          null
+        ]
+      },
+      "before": {
+        "journals": [
+          null
+        ],
+        "local": [
+          null,
+          null,
+          null
+        ]
+      },
+      "case": "first_journal_and_primary_image_missing",
+      "confirmations": [],
+      "failure": "independent recovery journal unavailable",
+      "policy": "single_journal",
+      "restored": null
+    },
+    {
+      "after": {
+        "journals": [
+          null
+        ],
+        "local": [
+          3,
+          3,
+          3
+        ]
+      },
+      "before": {
+        "journals": [
+          null
+        ],
+        "local": [
+          3,
+          3,
+          3
+        ]
+      },
+      "case": "two_journals_missing",
+      "confirmations": [],
+      "failure": "independent recovery journal unavailable",
+      "policy": "single_journal",
+      "restored": null
+    },
+    {
+      "after": {
+        "journals": [
+          3
+        ],
+        "local": [
+          3,
+          3,
+          3
+        ]
+      },
+      "before": {
+        "journals": [
+          3
+        ],
+        "local": [
+          3,
+          3,
+          3
+        ]
+      },
+      "case": "two_journals_rolled_back",
+      "confirmations": [],
+      "failure": null,
+      "policy": "single_journal",
+      "restored": {
+        "digest": "3526e62239c8103428d6a4e5a0b2d2c3561968fbebbdf24fa48c9d9bedd829d0",
+        "effects": 1,
+        "retirements": 1,
+        "revision": 3
+      }
+    },
+    {
+      "after": {
+        "journals": [
+          6
+        ],
+        "local": [
+          3,
+          3,
+          3
+        ]
+      },
+      "before": {
+        "journals": [
+          6
+        ],
+        "local": [
+          3,
+          3,
+          3
+        ]
+      },
+      "case": "current_images_missing",
+      "confirmations": [],
+      "failure": "no archive replica matches the independent watermark",
+      "policy": "single_journal",
+      "restored": null
+    },
+    {
+      "after": {
+        "journals": [
+          3
+        ],
+        "local": [
+          6,
+          6,
+          6
+        ]
+      },
+      "before": {
+        "journals": [
+          3
+        ],
+        "local": [
+          6,
+          6,
+          6
+        ]
+      },
+      "case": "all_journals_rolled_back_local_current",
+      "confirmations": [],
+      "failure": "local receipt conflicts with the independent recovery journal",
+      "policy": "single_journal",
+      "restored": null
+    },
+    {
+      "after": {
+        "journals": [
+          6,
+          6,
+          6
+        ],
+        "local": [
+          6,
+          6,
+          6
+        ]
+      },
+      "before": {
+        "journals": [
+          6,
+          6,
+          6
+        ],
+        "local": [
+          6,
+          6,
+          6
+        ]
+      },
+      "case": "healthy",
+      "confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "failure": null,
+      "policy": "replicated_journals",
+      "restored": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      }
+    },
+    {
+      "after": {
+        "journals": [
+          null,
+          6,
+          6
+        ],
+        "local": [
+          6,
+          6,
+          6
+        ]
+      },
+      "before": {
+        "journals": [
+          null,
+          6,
+          6
+        ],
+        "local": [
+          3,
+          3,
+          3
+        ]
+      },
+      "case": "first_journal_missing",
+      "confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "failure": null,
+      "policy": "replicated_journals",
+      "restored": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      }
+    },
+    {
+      "after": {
+        "journals": [
+          6,
+          6,
+          6
+        ],
+        "local": [
+          6,
+          6,
+          6
+        ]
+      },
+      "before": {
+        "journals": [
+          3,
+          6,
+          6
+        ],
+        "local": [
+          3,
+          3,
+          3
+        ]
+      },
+      "case": "first_journal_rolled_back",
+      "confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "failure": null,
+      "policy": "replicated_journals",
+      "restored": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      }
+    },
+    {
+      "after": {
+        "journals": [
+          "broken",
+          6,
+          6
+        ],
+        "local": [
+          6,
+          6,
+          6
+        ]
+      },
+      "before": {
+        "journals": [
+          "broken",
+          6,
+          6
+        ],
+        "local": [
+          3,
+          3,
+          3
+        ]
+      },
+      "case": "first_journal_broken",
+      "confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "failure": null,
+      "policy": "replicated_journals",
+      "restored": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      }
+    },
+    {
+      "after": {
+        "journals": [
+          null,
+          6,
+          6
+        ],
+        "local": [
+          null,
+          null,
+          null
+        ]
+      },
+      "before": {
+        "journals": [
+          null,
+          6,
+          6
+        ],
+        "local": [
+          null,
+          null,
+          null
+        ]
+      },
+      "case": "first_journal_and_primary_image_missing",
+      "confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "failure": null,
+      "policy": "replicated_journals",
+      "restored": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      }
+    },
+    {
+      "after": {
+        "journals": [
+          null,
+          null,
+          6
+        ],
+        "local": [
+          3,
+          3,
+          3
+        ]
+      },
+      "before": {
+        "journals": [
+          null,
+          null,
+          6
+        ],
+        "local": [
+          3,
+          3,
+          3
+        ]
+      },
+      "case": "two_journals_missing",
+      "confirmations": [],
+      "failure": "operation requires 2 valid recovery journals",
+      "policy": "replicated_journals",
+      "restored": null
+    },
+    {
+      "after": {
+        "journals": [
+          6,
+          6,
+          6
+        ],
+        "local": [
+          6,
+          6,
+          6
+        ]
+      },
+      "before": {
+        "journals": [
+          3,
+          3,
+          6
+        ],
+        "local": [
+          3,
+          3,
+          3
+        ]
+      },
+      "case": "two_journals_rolled_back",
+      "confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "failure": null,
+      "policy": "replicated_journals",
+      "restored": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      }
+    },
+    {
+      "after": {
+        "journals": [
+          6,
+          6,
+          6
+        ],
+        "local": [
+          3,
+          3,
+          3
+        ]
+      },
+      "before": {
+        "journals": [
+          6,
+          6,
+          6
+        ],
+        "local": [
+          3,
+          3,
+          3
+        ]
+      },
+      "case": "current_images_missing",
+      "confirmations": [],
+      "failure": "no archive replica matches the independent watermark",
+      "policy": "replicated_journals",
+      "restored": null
+    },
+    {
+      "after": {
+        "journals": [
+          3,
+          3,
+          3
+        ],
+        "local": [
+          6,
+          6,
+          6
+        ]
+      },
+      "before": {
+        "journals": [
+          3,
+          3,
+          3
+        ],
+        "local": [
+          6,
+          6,
+          6
+        ]
+      },
+      "case": "all_journals_rolled_back_local_current",
+      "confirmations": [],
+      "failure": "local receipt conflicts with the independent recovery journal",
+      "policy": "replicated_journals",
+      "restored": null
+    }
+  ],
+  "schema": "resumecert-replicated-recovery-journal-v1",
+  "simultaneous_local_rollback_matrix": {
+    "case_count": 27,
+    "cases": [
+      {
+        "journals": [
+          "current",
+          "current",
+          "current"
+        ],
+        "restored": 6
+      },
+      {
+        "journals": [
+          "current",
+          "current",
+          "older"
+        ],
+        "restored": 6
+      },
+      {
+        "journals": [
+          "current",
+          "current",
+          "absent"
+        ],
+        "restored": 6
+      },
+      {
+        "journals": [
+          "current",
+          "older",
+          "current"
+        ],
+        "restored": 6
+      },
+      {
+        "journals": [
+          "current",
+          "older",
+          "older"
+        ],
+        "restored": 6
+      },
+      {
+        "journals": [
+          "current",
+          "older",
+          "absent"
+        ],
+        "restored": 6
+      },
+      {
+        "journals": [
+          "current",
+          "absent",
+          "current"
+        ],
+        "restored": 6
+      },
+      {
+        "journals": [
+          "current",
+          "absent",
+          "older"
+        ],
+        "restored": 6
+      },
+      {
+        "journals": [
+          "current",
+          "absent",
+          "absent"
+        ],
+        "restored": null
+      },
+      {
+        "journals": [
+          "older",
+          "current",
+          "current"
+        ],
+        "restored": 6
+      },
+      {
+        "journals": [
+          "older",
+          "current",
+          "older"
+        ],
+        "restored": 6
+      },
+      {
+        "journals": [
+          "older",
+          "current",
+          "absent"
+        ],
+        "restored": 6
+      },
+      {
+        "journals": [
+          "older",
+          "older",
+          "current"
+        ],
+        "restored": 6
+      },
+      {
+        "journals": [
+          "older",
+          "older",
+          "older"
+        ],
+        "restored": 3
+      },
+      {
+        "journals": [
+          "older",
+          "older",
+          "absent"
+        ],
+        "restored": 3
+      },
+      {
+        "journals": [
+          "older",
+          "absent",
+          "current"
+        ],
+        "restored": 6
+      },
+      {
+        "journals": [
+          "older",
+          "absent",
+          "older"
+        ],
+        "restored": 3
+      },
+      {
+        "journals": [
+          "older",
+          "absent",
+          "absent"
+        ],
+        "restored": null
+      },
+      {
+        "journals": [
+          "absent",
+          "current",
+          "current"
+        ],
+        "restored": 6
+      },
+      {
+        "journals": [
+          "absent",
+          "current",
+          "older"
+        ],
+        "restored": 6
+      },
+      {
+        "journals": [
+          "absent",
+          "current",
+          "absent"
+        ],
+        "restored": null
+      },
+      {
+        "journals": [
+          "absent",
+          "older",
+          "current"
+        ],
+        "restored": 6
+      },
+      {
+        "journals": [
+          "absent",
+          "older",
+          "older"
+        ],
+        "restored": 3
+      },
+      {
+        "journals": [
+          "absent",
+          "older",
+          "absent"
+        ],
+        "restored": null
+      },
+      {
+        "journals": [
+          "absent",
+          "absent",
+          "current"
+        ],
+        "restored": null
+      },
+      {
+        "journals": [
+          "absent",
+          "absent",
+          "older"
+        ],
+        "restored": null
+      },
+      {
+        "journals": [
+          "absent",
+          "absent",
+          "absent"
+        ],
+        "restored": null
+      }
+    ],
+    "exact": 16,
+    "refused": 7,
+    "stale": 4
+  },
+  "storage": {
+    "image_copies": 2,
+    "journal_bytes": [
+      8192,
+      8192,
+      8192
+    ]
+  }
+}
