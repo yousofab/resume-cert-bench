@@ -108,6 +108,10 @@ The [redundant recovery watermark study](docs/research/REDUNDANT_RECOVERY_WATERM
 
 The [independent recovery journal study](docs/research/EXTERNAL_RECOVERY_JOURNAL_V1.md) records each published receipt outside the local rollback domain. It recovers the latest verified image when all three local receipts roll back or disappear, and measures the effect of losing the journal itself.
 
+## Recovering when the independent journal is lost
+
+The [replicated recovery journal study](docs/research/REPLICATED_RECOVERY_JOURNAL_V1.md) verifies matching history prefixes across three journals. Recovery can continue with two readable journals and repairs shorter histories before returning. The study also enumerates every assignment of current, older and absent states to the three journals after a shared local receipt rollback.
+
 ## Reproduce
 
 Python 3.12 is used for repository verification. No API key, GPU, or package installation is needed.
@@ -139,6 +143,7 @@ python scripts/run_recovery_catalog.py --check results/recovery_catalog_v1.json
 python scripts/run_recovery_archive.py --check results/recovery_archive_v1.json
 python scripts/run_recovery_watermarks.py --check results/recovery_watermarks_v1.json
 python scripts/run_recovery_journal.py --check results/recovery_journal_v1.json
+python scripts/run_journal_quorum.py --check results/journal_quorum_v1.json
 ```
 
 GitHub Actions runs the reproduction and unit checks. The artifact check preserves the recorded witness and the proposal and institutional mark digests; the simulator checks cover the read budget and evidence verification.

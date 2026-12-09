@@ -81,3 +81,5 @@ jobs:
         run: python scripts/run_recovery_watermarks.py --check results/recovery_watermarks_v1.json
       - name: Reproduce independent recovery journal and correlated receipt rollback
         run: python scripts/run_recovery_journal.py --check results/recovery_journal_v1.json
+      - name: Reproduce replicated recovery journals and their fault matrix
+        run: python scripts/run_journal_quorum.py --check results/journal_quorum_v1.json

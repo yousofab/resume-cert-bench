@@ -41,8 +41,8 @@ def _entry_digest(anchor, parent):
     return sha256(payload.encode("ascii")).hexdigest()
 
 
-def _read_tip(db, identity):
-    anchor, parent = None, ""
+def _read_entries(db, identity):
+    parent = ""
     for row in db.execute("""
         SELECT revision, state_digest, bundle_digest, capacity, parent_digest, entry_digest
         FROM recovery_history WHERE provider_id=? AND store_id=? ORDER BY revision
@@ -52,7 +52,14 @@ def _read_tip(db, identity):
         if predecessor != parent or digest != _entry_digest(anchor, parent):
             raise StateMismatch("independent recovery journal has a broken receipt chain")
         parent = digest
-    return anchor, parent
+        yield anchor, digest
+
+
+def _read_tip(db, identity):
+    tip = None, ""
+    for entry in _read_entries(db, identity):
+        tip = entry
+    return tip
 
 
 def _append_entry(db, anchor, parent):
