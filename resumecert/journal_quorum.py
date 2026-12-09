@@ -20,9 +20,11 @@ def _file_id(path):
     return stat.st_dev, stat.st_ino
 
 
-def _verified_history(observed):
-    longest = max((history for _, history in observed), key=len)
-    if any(history != longest[:len(history)] for _, history in observed):
+def _verified_history(observed, trusted=()):
+    histories = [history for _, history in observed]
+    histories.append(trusted)
+    longest = max(histories, key=len)
+    if any(history != longest[:len(history)] for history in histories):
         raise StateMismatch("recovery journal histories diverge")
     return longest
 
@@ -78,6 +80,9 @@ class ReplicatedJournalRecoveryArchive(RedundantRecoveryArchive):
                 raise StateMismatch(f"operation requires {required} valid recovery journals")
             yield observed
 
+    def _select_history(self, identity, observed):
+        return _verified_history(observed)
+
     def publish(self, service):
         """Check all journal histories and commit verified images before updating receipts."""
         _verify_live_paths(service, (*self.watermarks, *self.journals), self.replicas)
@@ -85,7 +90,7 @@ class ReplicatedJournalRecoveryArchive(RedundantRecoveryArchive):
         with self._locked_heads(identity, 3) as heads, TemporaryDirectory() as work:
             image = Path(work) / "bundle.sqlite3"
             with self._locked_journals(identity, 3) as observed:
-                history = _verified_history(observed)
+                history = self._select_history(identity, observed)
                 current, parent = history[-1] if history else (None, "")
                 _verify_local_receipts(heads, current)
                 proposed = _prepare_publication(service, self.replicas, image, current)
@@ -102,7 +107,7 @@ class ReplicatedJournalRecoveryArchive(RedundantRecoveryArchive):
             image = Path(work) / "bundle.sqlite3"
             with self._locked_heads(identity, 0) as heads:
                 with self._locked_journals(identity, 2) as observed:
-                    history = _verified_history(observed)
+                    history = self._select_history(identity, observed)
                     if not history:
                         raise StateMismatch("recovery journals have no head for this authority")
                     anchor, _ = history[-1]

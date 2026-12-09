@@ -2,7 +2,7 @@
 
 # گواه ازسرگیری در گردش کار عامل‌های هوش مصنوعی
 
-[نسخه‌ی انگلیسی](README.md) · [پروپوزال PDF](docs/proposal/ResumeCert_Research_Proposal_FA.pdf) · [پروپوزال Word](docs/proposal/ResumeCert_Research_Proposal_FA.docx) · [قدردانی علمی](docs/ACKNOWLEDGMENTS.md)
+[نسخه‌ی انگلیسی](README.md) · [پروپوزال PDF](docs/proposal/ResumeCert_Research_Proposal_FA.pdf) · [پروپوزال Word](docs/proposal/ResumeCert_Research_Proposal_FA.docx) · [قدردانی علمی](docs/ACKNOWLEDGMENTS.md) · [مشارکت و شفافیت استفاده از هوش مصنوعی](CONTRIBUTORS.md)
 
 وقتی عامل پس از وقفه به گردش کار برمی‌گردد، چه چیزی را باید دوباره بخواند تا بتواند اعتبار قدم بعدی را با بودجه‌ی محدود اثبات کند؟ برای نمونه، تایید قبلی سندی که نسخه‌اش تغییر کرده، لزوما مجوز انتشار نسخه‌ی جاری نیست. گواه ازسرگیری، تصمیم ادامه یا رد را به مشاهده‌های قابل بازبینی وصل می‌کند؛ اگر هر دو تصمیم هنوز ممکن باشند، عامل تصمیم را به تعویق می‌اندازد.
 
@@ -88,6 +88,10 @@
 
 در [مطالعهٔ سه کپی دفتر بازیابی](docs/research/REPLICATED_RECOVERY_JOURNAL_V1_FA.md)، بازیابی با دو دفتر معتبر ادامه پیدا می‌کند و پیشوندهای عقب‌مانده را ترمیم می‌کند. آزمایش، همهٔ ۲۷ ترکیب دفترِ جاری، قدیمی و غایب را پس از بازگردانی هم‌زمان رسیدهای محلی نیز پوشش می‌دهد.
 
+## بازیابی پس از بازگردانی هم‌زمان دفترها
+
+در [مطالعهٔ رسید قابل‌حمل](docs/research/PORTABLE_RECOVERY_FLOOR_V1_FA.md)، هش SHA‑256 که جداگانه نگه‌داری می‌شود کف بازیابی را تعیین می‌کند. اگر تصویر نسخهٔ گواهی‌شده سالم مانده باشد، می‌توان نسخه را بازیابی کرد و دفترهای عقب‌مانده را ترمیم کرد، حتی وقتی هیچ دفتر به‌روزی باقی نمانده باشد.
+
 ## منابع و بازتولید
 
 - [طرح پژوهش](docs/research/RESEARCH_PROTOCOL_FA.md)
@@ -131,4 +135,5 @@ python scripts/run_recovery_archive.py --check results/recovery_archive_v1.json
 python scripts/run_recovery_watermarks.py --check results/recovery_watermarks_v1.json
 python scripts/run_recovery_journal.py --check results/recovery_journal_v1.json
 python scripts/run_journal_quorum.py --check results/journal_quorum_v1.json
+python scripts/run_recovery_floor.py --check results/recovery_floor_v1.json
 ```

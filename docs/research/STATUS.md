@@ -50,6 +50,8 @@
 
 - [Replicated recovery journals](REPLICATED_RECOVERY_JOURNAL_V1.md) restores from compatible journal prefixes in nine paired conditions and 27 file-fault combinations after a shared local receipt rollback.
 
+- [Portable recovery checkpoint](PORTABLE_RECOVERY_FLOOR_V1.md) adds an independently retained recovery floor and compares the same 27 file-fault combinations under two policies, plus three paired boundary controls.
+
 ## Planned study
 
 | Stage | Work | Exit criterion |

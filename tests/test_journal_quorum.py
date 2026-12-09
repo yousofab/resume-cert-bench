@@ -12,7 +12,7 @@ from resumecert.archive_transfer import connect
 from resumecert.witnessed_authority import StateMismatch
 
 
-class ReplicatedJournalRecoveryTests(JournalFixture, unittest.TestCase):
+class ReplicatedJournalFixture(JournalFixture):
     def setUp(self):
         super().setUp()
         copies = tuple(self.root / f"mirror-journal-{i}.sqlite3" for i in range(2))
@@ -30,6 +30,8 @@ class ReplicatedJournalRecoveryTests(JournalFixture, unittest.TestCase):
     def recover(self, name="recovered"):
         return self.replicated.restore_latest(*self.service._identity, self.root / name)
 
+
+class ReplicatedJournalRecoveryTests(ReplicatedJournalFixture, unittest.TestCase):
     def test_longest_prefix_repairs_two_shorter_majority_copies(self):
         self.register(1)
         self.replicated.publish(self.service)

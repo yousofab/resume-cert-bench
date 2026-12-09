@@ -1,0 +1,470 @@
+{
+  "controls": {
+    "certified_images_missing": {
+      "stage_24": {
+        "after": {
+          "journals": [
+            3,
+            3,
+            3
+          ],
+          "local": [
+            3,
+            3,
+            3
+          ]
+        },
+        "before": {
+          "journals": [
+            3,
+            3,
+            3
+          ],
+          "local": [
+            3,
+            3,
+            3
+          ]
+        },
+        "confirmations": [],
+        "failure": null,
+        "restored": {
+          "digest": "3526e62239c8103428d6a4e5a0b2d2c3561968fbebbdf24fa48c9d9bedd829d0",
+          "effects": 1,
+          "retirements": 1,
+          "revision": 3
+        }
+      },
+      "stage_25": {
+        "after": {
+          "journals": [
+            3,
+            3,
+            3
+          ],
+          "local": [
+            3,
+            3,
+            3
+          ]
+        },
+        "before": {
+          "journals": [
+            3,
+            3,
+            3
+          ],
+          "local": [
+            3,
+            3,
+            3
+          ]
+        },
+        "confirmations": [],
+        "failure": "no archive replica matches the independent watermark",
+        "restored": null
+      }
+    },
+    "older_pin_and_shared_rollback": {
+      "stage_24": {
+        "after": {
+          "journals": [
+            3,
+            3,
+            3
+          ],
+          "local": [
+            3,
+            3,
+            3
+          ]
+        },
+        "before": {
+          "journals": [
+            3,
+            3,
+            3
+          ],
+          "local": [
+            3,
+            3,
+            3
+          ]
+        },
+        "confirmations": [],
+        "failure": null,
+        "restored": {
+          "digest": "3526e62239c8103428d6a4e5a0b2d2c3561968fbebbdf24fa48c9d9bedd829d0",
+          "effects": 1,
+          "retirements": 1,
+          "revision": 3
+        }
+      },
+      "stage_25": {
+        "after": {
+          "journals": [
+            3,
+            3,
+            3
+          ],
+          "local": [
+            3,
+            3,
+            3
+          ]
+        },
+        "before": {
+          "journals": [
+            3,
+            3,
+            3
+          ],
+          "local": [
+            3,
+            3,
+            3
+          ]
+        },
+        "confirmations": [],
+        "failure": null,
+        "restored": {
+          "digest": "3526e62239c8103428d6a4e5a0b2d2c3561968fbebbdf24fa48c9d9bedd829d0",
+          "effects": 1,
+          "retirements": 1,
+          "revision": 3
+        }
+      }
+    },
+    "two_empty_journals_no_local_receipts": {
+      "stage_24": {
+        "after": {
+          "journals": [
+            null,
+            null,
+            null
+          ],
+          "local": [
+            null,
+            null,
+            null
+          ]
+        },
+        "before": {
+          "journals": [
+            null,
+            null,
+            null
+          ],
+          "local": [
+            null,
+            null,
+            null
+          ]
+        },
+        "confirmations": [],
+        "failure": "recovery journals have no head for this authority",
+        "restored": null
+      },
+      "stage_25": {
+        "after": {
+          "journals": [
+            6,
+            6,
+            null
+          ],
+          "local": [
+            null,
+            null,
+            null
+          ]
+        },
+        "before": {
+          "journals": [
+            null,
+            null,
+            null
+          ],
+          "local": [
+            null,
+            null,
+            null
+          ]
+        },
+        "confirmations": [
+          "confirmed",
+          "confirmed"
+        ],
+        "failure": null,
+        "restored": {
+          "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+          "effects": 2,
+          "retirements": 2,
+          "revision": 6
+        }
+      }
+    }
+  },
+  "counts": {
+    "stage_24": {
+      "exact": 16,
+      "refused": 7,
+      "stale": 4
+    },
+    "stage_25": {
+      "exact": 20,
+      "refused": 7,
+      "stale": 0
+    }
+  },
+  "matrix": [
+    {
+      "journals": [
+        "current",
+        "current",
+        "current"
+      ],
+      "stage_24": 6,
+      "stage_25": 6
+    },
+    {
+      "journals": [
+        "current",
+        "current",
+        "older"
+      ],
+      "stage_24": 6,
+      "stage_25": 6
+    },
+    {
+      "journals": [
+        "current",
+        "current",
+        "absent"
+      ],
+      "stage_24": 6,
+      "stage_25": 6
+    },
+    {
+      "journals": [
+        "current",
+        "older",
+        "current"
+      ],
+      "stage_24": 6,
+      "stage_25": 6
+    },
+    {
+      "journals": [
+        "current",
+        "older",
+        "older"
+      ],
+      "stage_24": 6,
+      "stage_25": 6
+    },
+    {
+      "journals": [
+        "current",
+        "older",
+        "absent"
+      ],
+      "stage_24": 6,
+      "stage_25": 6
+    },
+    {
+      "journals": [
+        "current",
+        "absent",
+        "current"
+      ],
+      "stage_24": 6,
+      "stage_25": 6
+    },
+    {
+      "journals": [
+        "current",
+        "absent",
+        "older"
+      ],
+      "stage_24": 6,
+      "stage_25": 6
+    },
+    {
+      "journals": [
+        "current",
+        "absent",
+        "absent"
+      ],
+      "stage_24": null,
+      "stage_25": null
+    },
+    {
+      "journals": [
+        "older",
+        "current",
+        "current"
+      ],
+      "stage_24": 6,
+      "stage_25": 6
+    },
+    {
+      "journals": [
+        "older",
+        "current",
+        "older"
+      ],
+      "stage_24": 6,
+      "stage_25": 6
+    },
+    {
+      "journals": [
+        "older",
+        "current",
+        "absent"
+      ],
+      "stage_24": 6,
+      "stage_25": 6
+    },
+    {
+      "journals": [
+        "older",
+        "older",
+        "current"
+      ],
+      "stage_24": 6,
+      "stage_25": 6
+    },
+    {
+      "journals": [
+        "older",
+        "older",
+        "older"
+      ],
+      "stage_24": 3,
+      "stage_25": 6
+    },
+    {
+      "journals": [
+        "older",
+        "older",
+        "absent"
+      ],
+      "stage_24": 3,
+      "stage_25": 6
+    },
+    {
+      "journals": [
+        "older",
+        "absent",
+        "current"
+      ],
+      "stage_24": 6,
+      "stage_25": 6
+    },
+    {
+      "journals": [
+        "older",
+        "absent",
+        "older"
+      ],
+      "stage_24": 3,
+      "stage_25": 6
+    },
+    {
+      "journals": [
+        "older",
+        "absent",
+        "absent"
+      ],
+      "stage_24": null,
+      "stage_25": null
+    },
+    {
+      "journals": [
+        "absent",
+        "current",
+        "current"
+      ],
+      "stage_24": 6,
+      "stage_25": 6
+    },
+    {
+      "journals": [
+        "absent",
+        "current",
+        "older"
+      ],
+      "stage_24": 6,
+      "stage_25": 6
+    },
+    {
+      "journals": [
+        "absent",
+        "current",
+        "absent"
+      ],
+      "stage_24": null,
+      "stage_25": null
+    },
+    {
+      "journals": [
+        "absent",
+        "older",
+        "current"
+      ],
+      "stage_24": 6,
+      "stage_25": 6
+    },
+    {
+      "journals": [
+        "absent",
+        "older",
+        "older"
+      ],
+      "stage_24": 3,
+      "stage_25": 6
+    },
+    {
+      "journals": [
+        "absent",
+        "older",
+        "absent"
+      ],
+      "stage_24": null,
+      "stage_25": null
+    },
+    {
+      "journals": [
+        "absent",
+        "absent",
+        "current"
+      ],
+      "stage_24": null,
+      "stage_25": null
+    },
+    {
+      "journals": [
+        "absent",
+        "absent",
+        "older"
+      ],
+      "stage_24": null,
+      "stage_25": null
+    },
+    {
+      "journals": [
+        "absent",
+        "absent",
+        "absent"
+      ],
+      "stage_24": null,
+      "stage_25": null
+    }
+  ],
+  "schema": "resumecert-portable-recovery-floor-v1",
+  "storage": {
+    "checkpoint_bytes": 757,
+    "pin_bytes_binary": 32,
+    "pin_hex_characters": 64
+  }
+}
