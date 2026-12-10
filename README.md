@@ -116,6 +116,10 @@ The [replicated recovery journal study](docs/research/REPLICATED_RECOVERY_JOURNA
 
 The [portable recovery checkpoint study](docs/research/PORTABLE_RECOVERY_FLOOR_V1.md) uses a separately retained SHA-256 pin to set the minimum acceptable publication history. With the verified image still available, the checkpoint can restore the certified version and repair older journals even after every current journal copy is lost.
 
+## Acknowledging a publication only after its recovery checkpoint
+
+The [automatic recovery checkpoint study](docs/research/AUTOMATIC_RECOVERY_CHECKPOINT_V1.md) synchronizes both image and checkpoint copies, then advances the independent checkpoint pin before acknowledging publication. It compares automatic pinning with a pending manual refresh and checks both process-exit boundaries and a concurrent publication.
+
 ## Reproduce
 
 Python 3.12 is used for repository verification. No API key, GPU, or package installation is needed.
@@ -149,6 +153,7 @@ python scripts/run_recovery_watermarks.py --check results/recovery_watermarks_v1
 python scripts/run_recovery_journal.py --check results/recovery_journal_v1.json
 python scripts/run_journal_quorum.py --check results/journal_quorum_v1.json
 python scripts/run_recovery_floor.py --check results/recovery_floor_v1.json
+python scripts/run_automatic_recovery.py --check results/automatic_recovery_v1.json
 ```
 
 GitHub Actions runs the reproduction and unit checks. The artifact check preserves the recorded witness and the proposal and institutional mark digests; the simulator checks cover the read budget and evidence verification.

@@ -52,6 +52,8 @@
 
 - [Portable recovery checkpoint](PORTABLE_RECOVERY_FLOOR_V1.md) adds an independently retained recovery floor and compares the same 27 file-fault combinations under two policies, plus three paired boundary controls.
 
+- [Automatic recovery checkpoint publication](AUTOMATIC_RECOVERY_CHECKPOINT_V1.md) tests acknowledgement after an independent pin commit, with eight paired conditions, two dependency controls, two process-exit boundaries, and a concurrent writer test.
+
 ## Planned study
 
 | Stage | Work | Exit criterion |

@@ -51,20 +51,19 @@ def _object_path(root, anchor):
     return root / f"{anchor.bundle_digest}.sqlite3"
 
 
-def _install_replica(root, image, anchor):
-    """Create by content hash, verify any existing copy, and sync before publication."""
-    target = _object_path(root, anchor)
+def _install_verified_object(root, source, target, verify):
+    """Create a verified object and synchronize its bytes and directory entry."""
     with TemporaryDirectory(dir=root) as work:
-        draft = Path(work) / "bundle.sqlite3"
-        shutil.copyfile(image, draft)
+        draft = Path(work) / "object"
+        shutil.copyfile(source, draft)
         draft.chmod(0o600)
-        _verify_bundle_bytes(draft, anchor)
+        verify(draft)
         with draft.open("rb") as file:
             os.fsync(file.fileno())
         try:
             os.link(draft, target)
         except FileExistsError:
-            _verify_bundle_bytes(target, anchor)
+            verify(target)
             with target.open("rb") as file:
                 os.fsync(file.fileno())
         directory = os.open(root, os.O_RDONLY | os.O_DIRECTORY)
@@ -72,6 +71,12 @@ def _install_replica(root, image, anchor):
             os.fsync(directory)
         finally:
             os.close(directory)
+
+
+def _install_replica(root, image, anchor):
+    """Create by content hash, verify any existing copy, and sync before publication."""
+    _install_verified_object(root, image, _object_path(root, anchor),
+                             lambda path: _verify_bundle_bytes(path, anchor))
 
 
 def _resolve_replicas(watermarks, replicas):

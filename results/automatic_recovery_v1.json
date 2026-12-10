@@ -1,0 +1,670 @@
+{
+  "controls": {
+    "both_current_checkpoint_objects_missing": {
+      "after": {
+        "journals": [
+          6,
+          6,
+          6
+        ],
+        "local": [
+          6,
+          6,
+          6
+        ]
+      },
+      "before": {
+        "journals": [
+          6,
+          6,
+          6
+        ],
+        "local": [
+          6,
+          6,
+          6
+        ]
+      },
+      "confirmations": [],
+      "failure": "no checkpoint replica matches the independent publication pin",
+      "restored": null
+    },
+    "pin_store_unavailable": {
+      "after": {
+        "journals": [
+          6,
+          6,
+          6
+        ],
+        "local": [
+          6,
+          6,
+          6
+        ]
+      },
+      "before": {
+        "journals": [
+          6,
+          6,
+          6
+        ],
+        "local": [
+          6,
+          6,
+          6
+        ]
+      },
+      "confirmations": [],
+      "failure": "independent publication pin store unavailable",
+      "restored": null
+    }
+  },
+  "runs": [
+    {
+      "after": {
+        "journals": [
+          6,
+          6,
+          6
+        ],
+        "local": [
+          6,
+          6,
+          6
+        ]
+      },
+      "before": {
+        "journals": [
+          6,
+          6,
+          6
+        ],
+        "local": [
+          6,
+          6,
+          6
+        ]
+      },
+      "confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "failure": null,
+      "floor": 3,
+      "policy": "manual_pin",
+      "restored": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      },
+      "scenario": "healthy"
+    },
+    {
+      "after": {
+        "journals": [
+          6,
+          6,
+          6
+        ],
+        "local": [
+          6,
+          6,
+          6
+        ]
+      },
+      "before": {
+        "journals": [
+          6,
+          6,
+          6
+        ],
+        "local": [
+          6,
+          6,
+          6
+        ]
+      },
+      "confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "failure": null,
+      "floor": 6,
+      "policy": "automatic_pin",
+      "restored": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      },
+      "scenario": "healthy"
+    },
+    {
+      "after": {
+        "journals": [
+          3,
+          3,
+          3
+        ],
+        "local": [
+          3,
+          3,
+          3
+        ]
+      },
+      "before": {
+        "journals": [
+          3,
+          3,
+          3
+        ],
+        "local": [
+          3,
+          3,
+          3
+        ]
+      },
+      "confirmations": [],
+      "failure": null,
+      "floor": 3,
+      "policy": "manual_pin",
+      "restored": {
+        "digest": "3526e62239c8103428d6a4e5a0b2d2c3561968fbebbdf24fa48c9d9bedd829d0",
+        "effects": 1,
+        "retirements": 1,
+        "revision": 3
+      },
+      "scenario": "all_local_metadata_rolled_back"
+    },
+    {
+      "after": {
+        "journals": [
+          6,
+          6,
+          6
+        ],
+        "local": [
+          6,
+          6,
+          6
+        ]
+      },
+      "before": {
+        "journals": [
+          3,
+          3,
+          3
+        ],
+        "local": [
+          3,
+          3,
+          3
+        ]
+      },
+      "confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "failure": null,
+      "floor": 6,
+      "policy": "automatic_pin",
+      "restored": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      },
+      "scenario": "all_local_metadata_rolled_back"
+    },
+    {
+      "after": {
+        "journals": [
+          3,
+          3,
+          null
+        ],
+        "local": [
+          null,
+          null,
+          null
+        ]
+      },
+      "before": {
+        "journals": [
+          null,
+          null,
+          null
+        ],
+        "local": [
+          null,
+          null,
+          null
+        ]
+      },
+      "confirmations": [],
+      "failure": null,
+      "floor": 3,
+      "policy": "manual_pin",
+      "restored": {
+        "digest": "3526e62239c8103428d6a4e5a0b2d2c3561968fbebbdf24fa48c9d9bedd829d0",
+        "effects": 1,
+        "retirements": 1,
+        "revision": 3
+      },
+      "scenario": "two_empty_journals_and_no_local_receipts"
+    },
+    {
+      "after": {
+        "journals": [
+          6,
+          6,
+          null
+        ],
+        "local": [
+          null,
+          null,
+          null
+        ]
+      },
+      "before": {
+        "journals": [
+          null,
+          null,
+          null
+        ],
+        "local": [
+          null,
+          null,
+          null
+        ]
+      },
+      "confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "failure": null,
+      "floor": 6,
+      "policy": "automatic_pin",
+      "restored": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      },
+      "scenario": "two_empty_journals_and_no_local_receipts"
+    },
+    {
+      "after": {
+        "journals": [
+          3,
+          3,
+          3
+        ],
+        "local": [
+          3,
+          3,
+          3
+        ]
+      },
+      "before": {
+        "journals": [
+          3,
+          3,
+          3
+        ],
+        "local": [
+          3,
+          3,
+          3
+        ]
+      },
+      "confirmations": [],
+      "failure": null,
+      "floor": 3,
+      "policy": "manual_pin",
+      "restored": {
+        "digest": "3526e62239c8103428d6a4e5a0b2d2c3561968fbebbdf24fa48c9d9bedd829d0",
+        "effects": 1,
+        "retirements": 1,
+        "revision": 3
+      },
+      "scenario": "joint_rollback_and_primary_checkpoint_corrupt"
+    },
+    {
+      "after": {
+        "journals": [
+          6,
+          6,
+          6
+        ],
+        "local": [
+          6,
+          6,
+          6
+        ]
+      },
+      "before": {
+        "journals": [
+          3,
+          3,
+          3
+        ],
+        "local": [
+          3,
+          3,
+          3
+        ]
+      },
+      "confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "failure": null,
+      "floor": 6,
+      "policy": "automatic_pin",
+      "restored": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      },
+      "scenario": "joint_rollback_and_primary_checkpoint_corrupt"
+    },
+    {
+      "after": {
+        "journals": [
+          3,
+          3,
+          3
+        ],
+        "local": [
+          3,
+          3,
+          3
+        ]
+      },
+      "before": {
+        "journals": [
+          3,
+          3,
+          3
+        ],
+        "local": [
+          3,
+          3,
+          3
+        ]
+      },
+      "confirmations": [],
+      "failure": null,
+      "floor": 3,
+      "policy": "manual_pin",
+      "restored": {
+        "digest": "3526e62239c8103428d6a4e5a0b2d2c3561968fbebbdf24fa48c9d9bedd829d0",
+        "effects": 1,
+        "retirements": 1,
+        "revision": 3
+      },
+      "scenario": "joint_rollback_and_current_images_missing"
+    },
+    {
+      "after": {
+        "journals": [
+          3,
+          3,
+          3
+        ],
+        "local": [
+          3,
+          3,
+          3
+        ]
+      },
+      "before": {
+        "journals": [
+          3,
+          3,
+          3
+        ],
+        "local": [
+          3,
+          3,
+          3
+        ]
+      },
+      "confirmations": [],
+      "failure": "no archive replica matches the independent watermark",
+      "floor": 6,
+      "policy": "automatic_pin",
+      "restored": null,
+      "scenario": "joint_rollback_and_current_images_missing"
+    },
+    {
+      "after": {
+        "journals": [
+          null,
+          null,
+          3
+        ],
+        "local": [
+          3,
+          3,
+          3
+        ]
+      },
+      "before": {
+        "journals": [
+          null,
+          null,
+          3
+        ],
+        "local": [
+          3,
+          3,
+          3
+        ]
+      },
+      "confirmations": [],
+      "failure": "operation requires 2 valid recovery journals",
+      "floor": 3,
+      "policy": "manual_pin",
+      "restored": null,
+      "scenario": "joint_rollback_and_two_journals_missing"
+    },
+    {
+      "after": {
+        "journals": [
+          null,
+          null,
+          3
+        ],
+        "local": [
+          3,
+          3,
+          3
+        ]
+      },
+      "before": {
+        "journals": [
+          null,
+          null,
+          3
+        ],
+        "local": [
+          3,
+          3,
+          3
+        ]
+      },
+      "confirmations": [],
+      "failure": "operation requires 2 valid recovery journals",
+      "floor": 6,
+      "policy": "automatic_pin",
+      "restored": null,
+      "scenario": "joint_rollback_and_two_journals_missing"
+    },
+    {
+      "after": {
+        "journals": [
+          3,
+          3,
+          3
+        ],
+        "local": [
+          3,
+          3,
+          3
+        ]
+      },
+      "before": {
+        "journals": [
+          3,
+          3,
+          3
+        ],
+        "local": [
+          3,
+          3,
+          3
+        ]
+      },
+      "confirmations": [],
+      "failure": null,
+      "floor": 3,
+      "policy": "manual_pin",
+      "restored": {
+        "digest": "3526e62239c8103428d6a4e5a0b2d2c3561968fbebbdf24fa48c9d9bedd829d0",
+        "effects": 1,
+        "retirements": 1,
+        "revision": 3
+      },
+      "scenario": "joint_rollback_including_pin"
+    },
+    {
+      "after": {
+        "journals": [
+          3,
+          3,
+          3
+        ],
+        "local": [
+          3,
+          3,
+          3
+        ]
+      },
+      "before": {
+        "journals": [
+          3,
+          3,
+          3
+        ],
+        "local": [
+          3,
+          3,
+          3
+        ]
+      },
+      "confirmations": [],
+      "failure": null,
+      "floor": 3,
+      "policy": "automatic_pin",
+      "restored": {
+        "digest": "3526e62239c8103428d6a4e5a0b2d2c3561968fbebbdf24fa48c9d9bedd829d0",
+        "effects": 1,
+        "retirements": 1,
+        "revision": 3
+      },
+      "scenario": "joint_rollback_including_pin"
+    },
+    {
+      "after": {
+        "journals": [
+          6,
+          6,
+          6
+        ],
+        "local": [
+          6,
+          6,
+          6
+        ]
+      },
+      "before": {
+        "journals": [
+          3,
+          3,
+          3
+        ],
+        "local": [
+          3,
+          3,
+          3
+        ]
+      },
+      "confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "failure": null,
+      "floor": 6,
+      "policy": "manual_pin",
+      "restored": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      },
+      "scenario": "manual_pin_refreshed_before_joint_rollback"
+    },
+    {
+      "after": {
+        "journals": [
+          6,
+          6,
+          6
+        ],
+        "local": [
+          6,
+          6,
+          6
+        ]
+      },
+      "before": {
+        "journals": [
+          3,
+          3,
+          3
+        ],
+        "local": [
+          3,
+          3,
+          3
+        ]
+      },
+      "confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "failure": null,
+      "floor": 6,
+      "policy": "automatic_pin",
+      "restored": {
+        "digest": "4fc41bfd5dc4fc311501647206a20cfb94d9e425890852000bd6e3735acb8794",
+        "effects": 2,
+        "retirements": 2,
+        "revision": 6
+      },
+      "scenario": "manual_pin_refreshed_before_joint_rollback"
+    }
+  ],
+  "schema": "resumecert-automatic-publication-pin-v1",
+  "storage": {
+    "checkpoint_bytes": 757,
+    "checkpoint_copies": 2,
+    "image_copies": 2,
+    "pin_rows": 1,
+    "pin_sqlite_bytes": 8192
+  }
+}
