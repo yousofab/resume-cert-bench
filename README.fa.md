@@ -92,6 +92,10 @@
 
 در [مطالعهٔ رسید قابل‌حمل](docs/research/PORTABLE_RECOVERY_FLOOR_V1_FA.md)، هش SHA‑256 که جداگانه نگه‌داری می‌شود کف بازیابی را تعیین می‌کند. اگر تصویر نسخهٔ گواهی‌شده سالم مانده باشد، می‌توان نسخه را بازیابی کرد و دفترهای عقب‌مانده را ترمیم کرد، حتی وقتی هیچ دفتر به‌روزی باقی نمانده باشد.
 
+## تأیید انتشار پس از ثبت رسید مستقل
+
+در [مطالعهٔ ثبت خودکار رسید بازیابی](docs/research/AUTOMATIC_RECOVERY_CHECKPOINT_V1_FA.md)، سامانه پس از آماده‌شدن دو تصویر و دو رسید، نشانگر مستقل را به‌روز می‌کند و سپس موفقیت انتشار را اعلام می‌کند. آزمایش‌ها تأخیر به‌روزرسانی دستی، قطع فرایند و انتشار هم‌زمان را پوشش می‌دهند.
+
 ## منابع و بازتولید
 
 - [طرح پژوهش](docs/research/RESEARCH_PROTOCOL_FA.md)
@@ -136,4 +140,5 @@ python scripts/run_recovery_watermarks.py --check results/recovery_watermarks_v1
 python scripts/run_recovery_journal.py --check results/recovery_journal_v1.json
 python scripts/run_journal_quorum.py --check results/journal_quorum_v1.json
 python scripts/run_recovery_floor.py --check results/recovery_floor_v1.json
+python scripts/run_automatic_recovery.py --check results/automatic_recovery_v1.json
 ```

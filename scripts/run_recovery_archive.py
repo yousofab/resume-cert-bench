@@ -30,7 +30,7 @@ EXPECTED = {
 
 
 class Fixture:
-    def __init__(self, root, policy, *, open_archive=None):
+    def __init__(self, root, policy, *, open_archive=None, after_first_publish=None):
         self.target = root / "ready"
         self.witness = root / "witness.sqlite3"
         self.source = root / "source.sqlite3"
@@ -73,6 +73,8 @@ class Fixture:
             assert self.earlier.revision == 3
             with closing(connect(self.index)) as current, closing(connect(self.old)) as backup:
                 current.backup(backup)
+            if after_first_publish is not None:
+                after_first_publish(self)
             second = self.service.reserve(source, guard, 2, STREAM)
             self.service.apply(second)
             second_proof = self.service.issue(second, KEYS["primary"], terminal=True)
