@@ -17,7 +17,7 @@ from resumecert.provider_authority import AuthorityUnavailable
 from resumecert.witnessed_authority import StateMismatch
 
 
-class AutomaticCheckpointTests(ReplicatedJournalFixture, unittest.TestCase):
+class AutomaticCheckpointFixture(ReplicatedJournalFixture):
     def setUp(self):
         super().setUp()
         self.pin_store = self.root / "pin.sqlite3"
@@ -55,6 +55,8 @@ class AutomaticCheckpointTests(ReplicatedJournalFixture, unittest.TestCase):
         for path in self.stores:
             shutil.copyfile(old_receipt, path)
 
+
+class AutomaticCheckpointTests(AutomaticCheckpointFixture, unittest.TestCase):
     def test_requires_trusted_enrollment_and_retries_idempotently(self):
         with self.assertRaisesRegex(StateMismatch, "requires trusted enrollment"):
             self.automatic.publish(self.service)

@@ -15,10 +15,16 @@ from .witnessed_authority import StateMismatch
 _FORMAT = "resumecert-portable-recovery-checkpoint/v1"
 
 
+def _checkpoint_rows(history):
+    return [{"anchor": asdict(anchor), "digest": digest} for anchor, digest in history]
+
+
+def _canonical_json(data):
+    return json.dumps(data, ensure_ascii=True, separators=(",", ":"), sort_keys=True).encode("ascii")
+
+
 def _checkpoint_bytes(history):
-    entries = [{"anchor": asdict(anchor), "digest": digest} for anchor, digest in history]
-    return json.dumps({"format": _FORMAT, "entries": entries},
-                      ensure_ascii=True, separators=(",", ":"), sort_keys=True).encode("ascii")
+    return _canonical_json({"format": _FORMAT, "entries": _checkpoint_rows(history)})
 
 
 def _load_checkpoint(payload, trusted_pin):

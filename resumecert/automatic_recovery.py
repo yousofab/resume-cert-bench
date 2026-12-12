@@ -112,13 +112,20 @@ class AutomaticCheckpointArchive(ReplicatedJournalRecoveryArchive):
         return CheckpointedJournalRecoveryArchive(self.watermarks, self.replicas, self.journals,
                                                   payload, pin)
 
+    def _pinned_archive(self, pin):
+        return self._protected(_read_checkpoint(self.replicas, pin), pin)
+
+    def _persist_publication_checkpoint(self, prior_pin, prior_history, history, payload, digest):
+        _store_checkpoint(self.replicas, payload, digest)
+        return digest
+
     def _read_protected(self, identity):
         with self._connect_pin() as db:
             head = _read_pin(db, identity)
         if head is None:
             raise StateMismatch("independent publication pin requires trusted enrollment")
         revision, pin = head
-        archive = self._protected(_read_checkpoint(self.replicas, pin), pin)
+        archive = self._pinned_archive(pin)
         anchor, _ = archive._floor[-1]
         if anchor.revision != revision or (anchor.provider_id, anchor.store_id) != identity:
             raise StateMismatch("checkpoint does not match the publication pin identity and revision")
@@ -148,12 +155,12 @@ class AutomaticCheckpointArchive(ReplicatedJournalRecoveryArchive):
         expected, archive = self._read_protected(identity)
         anchor = archive.publish(service)
         payload, digest = export_recovery_checkpoint(archive, *identity)
-        exported, _ = _load_checkpoint(payload, digest)[-1]
-        if exported != anchor:
+        history = _load_checkpoint(payload, digest)
+        if history[-1][0] != anchor:
             raise StateMismatch("journals advanced during checkpoint export, retry publication")
-        _store_checkpoint(self.replicas, payload, digest)
+        pin = self._persist_publication_checkpoint(expected[1], archive._floor, history, payload, digest)
         with self._connect_pin() as db, write_transaction(db):
-            _replace_pin(db, identity, expected, (anchor.revision, digest))
+            _replace_pin(db, identity, expected, (anchor.revision, pin))
         return anchor
 
     def restore_latest(self, provider_id, store_id, destination):

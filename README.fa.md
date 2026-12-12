@@ -96,6 +96,10 @@
 
 در [مطالعهٔ ثبت خودکار رسید بازیابی](docs/research/AUTOMATIC_RECOVERY_CHECKPOINT_V1_FA.md)، سامانه پس از آماده‌شدن دو تصویر و دو رسید، نشانگر مستقل را به‌روز می‌کند و سپس موفقیت انتشار را اعلام می‌کند. آزمایش‌ها تأخیر به‌روزرسانی دستی، قطع فرایند و انتشار هم‌زمان را پوشش می‌دهند.
 
+## ذخیرهٔ افزایشی تاریخچهٔ بازیابی
+
+در [مطالعهٔ ثبت افزایشی](docs/research/INCREMENTAL_RECOVERY_CHECKPOINTS_V1_FA.md)، بین رسیدهای کامل فقط بخش تازهٔ تاریخچه ذخیره می‌شود. آزمایش تا ۱۲۸ انتشار، اندازهٔ فراداده و تعداد قطعه‌های لازم برای بازیابی را می‌سنجد و خرابی جداگانه و مشترک دو آرشیو را بررسی می‌کند.
+
 ## منابع و بازتولید
 
 - [طرح پژوهش](docs/research/RESEARCH_PROTOCOL_FA.md)
@@ -141,4 +145,5 @@ python scripts/run_recovery_journal.py --check results/recovery_journal_v1.json
 python scripts/run_journal_quorum.py --check results/journal_quorum_v1.json
 python scripts/run_recovery_floor.py --check results/recovery_floor_v1.json
 python scripts/run_automatic_recovery.py --check results/automatic_recovery_v1.json
+python scripts/run_incremental_checkpoint.py --check results/incremental_checkpoint_v1.json
 ```

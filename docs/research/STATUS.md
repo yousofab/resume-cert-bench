@@ -54,6 +54,8 @@
 
 - [Automatic recovery checkpoint publication](AUTOMATIC_RECOVERY_CHECKPOINT_V1.md) tests acknowledgement after an independent pin commit, with eight paired conditions, two dependency controls, two process-exit boundaries, and a concurrent writer test.
 
+- [Incremental recovery checkpoints](INCREMENTAL_RECOVERY_CHECKPOINTS_V1.md) compares retained bytes and active object counts through 128 publications and tests five paired archive fault conditions.
+
 ## Planned study
 
 | Stage | Work | Exit criterion |
