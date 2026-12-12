@@ -30,7 +30,7 @@ EXPECTED = {
 }
 
 
-def setup(root, policy):
+def setup(root, policy, *, archive_type=automatic.AutomaticCheckpointArchive):
     def enroll(fixture):
         seed = checkpoint_of(fixture)
         if policy == "manual_pin":
@@ -40,7 +40,7 @@ def setup(root, policy):
         with closing(connect(path)) as db:
             automatic.create_publication_pin_store(db)
         legacy = fixture.archive
-        fixture.archive = automatic.AutomaticCheckpointArchive(
+        fixture.archive = archive_type(
             legacy.watermarks, legacy.replicas, legacy.journals, path,
         )
         fixture.archive.enroll(*fixture.service._identity, *seed)

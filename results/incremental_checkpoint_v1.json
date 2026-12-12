@@ -1,0 +1,208 @@
+{
+  "faults": [
+    {
+      "case": "all_local_metadata_rolled_back",
+      "confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "failure": null,
+      "policy": "full_every_publication",
+      "publications": 7,
+      "revision": 11
+    },
+    {
+      "case": "all_local_metadata_rolled_back",
+      "confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "failure": null,
+      "policy": "geometric_full_with_suffixes",
+      "publications": 7,
+      "revision": 11
+    },
+    {
+      "case": "needed_copies_split_between_archives",
+      "confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "failure": null,
+      "policy": "full_every_publication",
+      "publications": 7,
+      "revision": 11
+    },
+    {
+      "case": "needed_copies_split_between_archives",
+      "confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "failure": null,
+      "policy": "geometric_full_with_suffixes",
+      "publications": 7,
+      "revision": 11
+    },
+    {
+      "case": "required_intermediate_object_lost",
+      "confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "failure": null,
+      "policy": "full_every_publication",
+      "publications": 7,
+      "revision": 11
+    },
+    {
+      "case": "required_intermediate_object_lost",
+      "confirmations": [],
+      "failure": "no checkpoint replica matches the independent publication pin",
+      "policy": "geometric_full_with_suffixes",
+      "publications": 7,
+      "revision": null
+    },
+    {
+      "case": "objects_before_new_full_checkpoint_lost",
+      "confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "failure": null,
+      "policy": "full_every_publication",
+      "publications": 9,
+      "revision": 13
+    },
+    {
+      "case": "objects_before_new_full_checkpoint_lost",
+      "confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "failure": null,
+      "policy": "geometric_full_with_suffixes",
+      "publications": 9,
+      "revision": 13
+    },
+    {
+      "case": "pinned_object_lost",
+      "confirmations": [],
+      "failure": "no checkpoint replica matches the independent publication pin",
+      "policy": "full_every_publication",
+      "publications": 7,
+      "revision": null
+    },
+    {
+      "case": "pinned_object_lost",
+      "confirmations": [],
+      "failure": "no checkpoint replica matches the independent publication pin",
+      "policy": "geometric_full_with_suffixes",
+      "publications": 7,
+      "revision": null
+    }
+  ],
+  "growth": {
+    "full_every_publication": [
+      {
+        "active_objects": 1,
+        "bytes_per_archive": 12962,
+        "full_objects": 8,
+        "publications": 8,
+        "revision": 12,
+        "suffix_objects": 0
+      },
+      {
+        "active_objects": 1,
+        "bytes_per_archive": 48058,
+        "full_objects": 16,
+        "publications": 16,
+        "revision": 20,
+        "suffix_objects": 0
+      },
+      {
+        "active_objects": 1,
+        "bytes_per_archive": 184682,
+        "full_objects": 32,
+        "publications": 32,
+        "revision": 36,
+        "suffix_objects": 0
+      },
+      {
+        "active_objects": 1,
+        "bytes_per_archive": 723658,
+        "full_objects": 64,
+        "publications": 64,
+        "revision": 68,
+        "suffix_objects": 0
+      },
+      {
+        "active_objects": 1,
+        "bytes_per_archive": 2820700,
+        "full_objects": 127,
+        "publications": 127,
+        "revision": 131,
+        "suffix_objects": 0
+      },
+      {
+        "active_objects": 1,
+        "bytes_per_archive": 2865083,
+        "full_objects": 128,
+        "publications": 128,
+        "revision": 132,
+        "suffix_objects": 0
+      }
+    ],
+    "geometric_full_with_suffixes": [
+      {
+        "active_objects": 1,
+        "bytes_per_archive": 7392,
+        "full_objects": 4,
+        "publications": 8,
+        "revision": 12,
+        "suffix_objects": 4
+      },
+      {
+        "active_objects": 1,
+        "bytes_per_archive": 16399,
+        "full_objects": 5,
+        "publications": 16,
+        "revision": 20,
+        "suffix_objects": 11
+      },
+      {
+        "active_objects": 1,
+        "bytes_per_archive": 34838,
+        "full_objects": 6,
+        "publications": 32,
+        "revision": 36,
+        "suffix_objects": 26
+      },
+      {
+        "active_objects": 1,
+        "bytes_per_archive": 72141,
+        "full_objects": 7,
+        "publications": 64,
+        "revision": 68,
+        "suffix_objects": 57
+      },
+      {
+        "active_objects": 64,
+        "bytes_per_archive": 102854,
+        "full_objects": 7,
+        "publications": 127,
+        "revision": 131,
+        "suffix_objects": 120
+      },
+      {
+        "active_objects": 1,
+        "bytes_per_archive": 147237,
+        "full_objects": 8,
+        "publications": 128,
+        "revision": 132,
+        "suffix_objects": 120
+      }
+    ]
+  },
+  "schema": "resumecert-incremental-recovery-checkpoints-v1"
+}

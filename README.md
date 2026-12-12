@@ -120,6 +120,10 @@ The [portable recovery checkpoint study](docs/research/PORTABLE_RECOVERY_FLOOR_V
 
 The [automatic recovery checkpoint study](docs/research/AUTOMATIC_RECOVERY_CHECKPOINT_V1.md) synchronizes both image and checkpoint copies, then advances the independent checkpoint pin before acknowledging publication. It compares automatic pinning with a pending manual refresh and checks both process-exit boundaries and a concurrent publication.
 
+## Retaining checkpoint history without copying it at every publication
+
+The [incremental checkpoint study](docs/research/INCREMENTAL_RECOVERY_CHECKPOINTS_V1.md) uses content-addressed suffixes between geometrically spaced full checkpoints. It measures the retained bytes and active checkpoint objects through 128 publications and tests recovery with complementary and shared archive faults.
+
 ## Reproduce
 
 Python 3.12 is used for repository verification. No API key, GPU, or package installation is needed.
@@ -154,6 +158,7 @@ python scripts/run_recovery_journal.py --check results/recovery_journal_v1.json
 python scripts/run_journal_quorum.py --check results/journal_quorum_v1.json
 python scripts/run_recovery_floor.py --check results/recovery_floor_v1.json
 python scripts/run_automatic_recovery.py --check results/automatic_recovery_v1.json
+python scripts/run_incremental_checkpoint.py --check results/incremental_checkpoint_v1.json
 ```
 
 GitHub Actions runs the reproduction and unit checks. The artifact check preserves the recorded witness and the proposal and institutional mark digests; the simulator checks cover the read budget and evidence verification.

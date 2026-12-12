@@ -87,3 +87,5 @@ jobs:
         run: python scripts/run_recovery_floor.py --check results/recovery_floor_v1.json
       - name: Reproduce automatic checkpoint publication and pin dependency controls
         run: python scripts/run_automatic_recovery.py --check results/automatic_recovery_v1.json
+      - name: Reproduce incremental checkpoint growth and archive fault cases
+        run: python scripts/run_incremental_checkpoint.py --check results/incremental_checkpoint_v1.json
