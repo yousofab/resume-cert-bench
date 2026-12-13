@@ -56,6 +56,8 @@
 
 - [Incremental recovery checkpoints](INCREMENTAL_RECOVERY_CHECKPOINTS_V1.md) compares retained bytes and active object counts through 128 publications and tests five paired archive fault conditions.
 
+- [Dyadic recovery checkpoints](DYADIC_RECOVERY_CHECKPOINTS_V1.md) compares direct block manifests with geometric suffix chains through 256 publications and repeats five paired fault conditions.
+
 ## Planned study
 
 | Stage | Work | Exit criterion |

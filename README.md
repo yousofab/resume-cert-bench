@@ -124,6 +124,10 @@ The [automatic recovery checkpoint study](docs/research/AUTOMATIC_RECOVERY_CHECK
 
 The [incremental checkpoint study](docs/research/INCREMENTAL_RECOVERY_CHECKPOINTS_V1.md) uses content-addressed suffixes between geometrically spaced full checkpoints. It measures the retained bytes and active checkpoint objects through 128 publications and tests recovery with complementary and shared archive faults.
 
+## Reading the pinned checkpoint without traversing a long suffix chain
+
+The [dyadic checkpoint study](docs/research/DYADIC_RECOVERY_CHECKPOINTS_V1.md) publishes a digest-indexed manifest of immutable power-of-two receipt blocks. It compares retained bytes and active objects through 256 publications and tests recovery after losing a prior publication's pinned object.
+
 ## Reproduce
 
 Python 3.12 is used for repository verification. No API key, GPU, or package installation is needed.
@@ -159,6 +163,7 @@ python scripts/run_journal_quorum.py --check results/journal_quorum_v1.json
 python scripts/run_recovery_floor.py --check results/recovery_floor_v1.json
 python scripts/run_automatic_recovery.py --check results/automatic_recovery_v1.json
 python scripts/run_incremental_checkpoint.py --check results/incremental_checkpoint_v1.json
+python scripts/run_dyadic_checkpoint.py --check results/dyadic_checkpoint_v1.json
 ```
 
 GitHub Actions runs the reproduction and unit checks. The artifact check preserves the recorded witness and the proposal and institutional mark digests; the simulator checks cover the read budget and evidence verification.
