@@ -100,6 +100,10 @@
 
 در [مطالعهٔ ثبت افزایشی](docs/research/INCREMENTAL_RECOVERY_CHECKPOINTS_V1_FA.md)، بین رسیدهای کامل فقط بخش تازهٔ تاریخچه ذخیره می‌شود. آزمایش تا ۱۲۸ انتشار، اندازهٔ فراداده و تعداد قطعه‌های لازم برای بازیابی را می‌سنجد و خرابی جداگانه و مشترک دو آرشیو را بررسی می‌کند.
 
+## بازیابی با دسترسی مستقیم به بلوک‌های رسید
+
+در [مطالعهٔ بلوک‌های توانِ دو](docs/research/DYADIC_RECOVERY_CHECKPOINTS_V1_FA.md)، فهرست هش‌ها مستقیماً به بلوک‌های لازم برای بازیابی اشاره می‌کند. آزمایش تا ۲۵۶ انتشار، حجم فرادادهٔ نگه‌داری‌شده و تعداد فایل‌های لازم را مقایسه می‌کند.
+
 ## منابع و بازتولید
 
 - [طرح پژوهش](docs/research/RESEARCH_PROTOCOL_FA.md)
@@ -146,4 +150,5 @@ python scripts/run_journal_quorum.py --check results/journal_quorum_v1.json
 python scripts/run_recovery_floor.py --check results/recovery_floor_v1.json
 python scripts/run_automatic_recovery.py --check results/automatic_recovery_v1.json
 python scripts/run_incremental_checkpoint.py --check results/incremental_checkpoint_v1.json
+python scripts/run_dyadic_checkpoint.py --check results/dyadic_checkpoint_v1.json
 ```

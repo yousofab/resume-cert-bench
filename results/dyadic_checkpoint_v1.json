@@ -1,0 +1,224 @@
+{
+  "faults": [
+    {
+      "case": "all_local_metadata_rolled_back",
+      "confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "failure": null,
+      "policy": "stage_27",
+      "publications": 7,
+      "revision": 11
+    },
+    {
+      "case": "all_local_metadata_rolled_back",
+      "confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "failure": null,
+      "policy": "stage_28",
+      "publications": 7,
+      "revision": 11
+    },
+    {
+      "case": "complementary_active_copies",
+      "confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "failure": null,
+      "policy": "stage_27",
+      "publications": 7,
+      "revision": 11
+    },
+    {
+      "case": "complementary_active_copies",
+      "confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "failure": null,
+      "policy": "stage_28",
+      "publications": 7,
+      "revision": 11
+    },
+    {
+      "case": "earlier_publication_pin_missing",
+      "confirmations": [],
+      "failure": "no checkpoint replica matches the independent publication pin",
+      "policy": "stage_27",
+      "publications": 7,
+      "revision": null
+    },
+    {
+      "case": "earlier_publication_pin_missing",
+      "confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "failure": null,
+      "policy": "stage_28",
+      "publications": 7,
+      "revision": 11
+    },
+    {
+      "case": "both_copies_of_active_non_head_object_missing",
+      "confirmations": [],
+      "failure": "no checkpoint replica matches the independent publication pin",
+      "policy": "stage_27",
+      "publications": 7,
+      "revision": null
+    },
+    {
+      "case": "both_copies_of_active_non_head_object_missing",
+      "confirmations": [],
+      "failure": "no checkpoint replica matches the independent publication pin",
+      "policy": "stage_28",
+      "publications": 7,
+      "revision": null
+    },
+    {
+      "case": "all_objects_outside_current_frontier_missing",
+      "confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "failure": null,
+      "policy": "stage_27",
+      "publications": 9,
+      "revision": 13
+    },
+    {
+      "case": "all_objects_outside_current_frontier_missing",
+      "confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "failure": null,
+      "policy": "stage_28",
+      "publications": 9,
+      "revision": 13
+    }
+  ],
+  "growth": {
+    "stage_27": [
+      {
+        "active_bytes": 6239,
+        "active_objects": 8,
+        "publications": 15,
+        "retained_bytes_per_archive": 10801,
+        "retained_objects_per_archive": 15,
+        "revision": 19
+      },
+      {
+        "active_bytes": 12903,
+        "active_objects": 16,
+        "publications": 31,
+        "retained_bytes_per_archive": 23704,
+        "retained_objects_per_archive": 31,
+        "revision": 35
+      },
+      {
+        "active_bytes": 26231,
+        "active_objects": 32,
+        "publications": 63,
+        "retained_bytes_per_archive": 49935,
+        "retained_objects_per_archive": 63,
+        "revision": 67
+      },
+      {
+        "active_bytes": 52919,
+        "active_objects": 64,
+        "publications": 127,
+        "retained_bytes_per_archive": 102854,
+        "retained_objects_per_archive": 127,
+        "revision": 131
+      },
+      {
+        "active_bytes": 44383,
+        "active_objects": 1,
+        "publications": 128,
+        "retained_bytes_per_archive": 147237,
+        "retained_objects_per_archive": 128,
+        "revision": 132
+      },
+      {
+        "active_bytes": 106359,
+        "active_objects": 128,
+        "publications": 255,
+        "retained_bytes_per_archive": 209213,
+        "retained_objects_per_archive": 255,
+        "revision": 259
+      },
+      {
+        "active_bytes": 88799,
+        "active_objects": 1,
+        "publications": 256,
+        "retained_bytes_per_archive": 298012,
+        "retained_objects_per_archive": 256,
+        "revision": 260
+      }
+    ],
+    "stage_28": [
+      {
+        "active_bytes": 5797,
+        "active_objects": 5,
+        "publications": 15,
+        "retained_bytes_per_archive": 14776,
+        "retained_objects_per_archive": 26,
+        "revision": 19
+      },
+      {
+        "active_bytes": 11469,
+        "active_objects": 6,
+        "publications": 31,
+        "retained_bytes_per_archive": 36793,
+        "retained_objects_per_archive": 57,
+        "revision": 35
+      },
+      {
+        "active_bytes": 22677,
+        "active_objects": 7,
+        "publications": 63,
+        "retained_bytes_per_archive": 87658,
+        "retained_objects_per_archive": 120,
+        "revision": 67
+      },
+      {
+        "active_bytes": 44989,
+        "active_objects": 8,
+        "publications": 127,
+        "retained_bytes_per_archive": 202988,
+        "retained_objects_per_archive": 247,
+        "revision": 131
+      },
+      {
+        "active_bytes": 44383,
+        "active_objects": 1,
+        "publications": 128,
+        "retained_bytes_per_archive": 247371,
+        "retained_objects_per_archive": 248,
+        "revision": 132
+      },
+      {
+        "active_bytes": 89542,
+        "active_objects": 9,
+        "publications": 255,
+        "retained_bytes_per_archive": 460989,
+        "retained_objects_per_archive": 502,
+        "revision": 259
+      },
+      {
+        "active_bytes": 88799,
+        "active_objects": 1,
+        "publications": 256,
+        "retained_bytes_per_archive": 549788,
+        "retained_objects_per_archive": 503,
+        "revision": 260
+      }
+    ]
+  },
+  "schema": "resumecert-dyadic-recovery-checkpoints-v1"
+}
