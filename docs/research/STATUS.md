@@ -58,6 +58,8 @@
 
 - [Dyadic recovery checkpoints](DYADIC_RECOVERY_CHECKPOINTS_V1.md) compares direct block manifests with geometric suffix chains through 256 publications and repeats five paired fault conditions.
 
+- [Checkpoint retention](CHECKPOINT_RETENTION_V1.md) measures three guarded sweeps, verifies recovery after local rollback, and tests races with in-flight publication.
+
 ## Planned study
 
 | Stage | Work | Exit criterion |

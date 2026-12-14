@@ -1,0 +1,47 @@
+{
+  "measurements": [
+    {
+      "bytes_after_per_archive": 11469,
+      "bytes_before_per_archive": 36793,
+      "confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "publications": 31,
+      "recovered_revision": 35,
+      "removed_bytes_both_archives": 50648,
+      "removed_objects_both_archives": 102,
+      "retained_objects_after_per_archive": 6,
+      "retained_objects_before_per_archive": 57
+    },
+    {
+      "bytes_after_per_archive": 89542,
+      "bytes_before_per_archive": 460989,
+      "confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "publications": 255,
+      "recovered_revision": 259,
+      "removed_bytes_both_archives": 742894,
+      "removed_objects_both_archives": 986,
+      "retained_objects_after_per_archive": 9,
+      "retained_objects_before_per_archive": 502
+    },
+    {
+      "bytes_after_per_archive": 88799,
+      "bytes_before_per_archive": 549788,
+      "confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "publications": 256,
+      "recovered_revision": 260,
+      "removed_bytes_both_archives": 921978,
+      "removed_objects_both_archives": 1004,
+      "retained_objects_after_per_archive": 1,
+      "retained_objects_before_per_archive": 503
+    }
+  ],
+  "schema": "resumecert-checkpoint-retention-v1"
+}

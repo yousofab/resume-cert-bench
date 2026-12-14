@@ -51,15 +51,16 @@ def _read_block(payload, count, block_format):
     return data["entries"]
 
 
-def _materialize_blocks(replicas, pin):
-    payload = _read_checkpoint(replicas, pin)
+def _materialize_blocks(replicas, pin, *, read_checkpoint=None):
+    read_checkpoint = _read_checkpoint if read_checkpoint is None else read_checkpoint
+    payload = read_checkpoint(replicas, pin)
     blocks = _read_manifest(payload)
     if blocks is None:
-        return _materialize_checkpoint(replicas, pin, payload=payload)
+        return _materialize_checkpoint(replicas, pin, payload=payload, read_checkpoint=read_checkpoint)
     rows = []
     for count, digest in blocks:
         block_format = _BLOCK_FORMAT if rows else _FORMAT
-        rows.extend(_read_block(_read_checkpoint(replicas, digest), count, block_format))
+        rows.extend(_read_block(read_checkpoint(replicas, digest), count, block_format))
     return _canonical_json({"format": _FORMAT, "entries": rows})
 
 

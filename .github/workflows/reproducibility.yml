@@ -91,3 +91,5 @@ jobs:
         run: python scripts/run_incremental_checkpoint.py --check results/incremental_checkpoint_v1.json
       - name: Reproduce dyadic checkpoint read and storage tradeoffs
         run: python scripts/run_dyadic_checkpoint.py --check results/dyadic_checkpoint_v1.json
+      - name: Reproduce pin-aware checkpoint collection and cold recovery
+        run: python scripts/run_checkpoint_retention.py --check results/checkpoint_retention_v1.json
