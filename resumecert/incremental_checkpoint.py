@@ -28,18 +28,19 @@ def _read_suffix(payload):
     return parent, rows
 
 
-def _materialize_checkpoint(replicas, tip, *, payload=None):
+def _materialize_checkpoint(replicas, tip, *, payload=None, read_checkpoint=None):
     """Resolve each hash independently, starting at the pin and ending at a full checkpoint."""
+    read_checkpoint = _read_checkpoint if read_checkpoint is None else read_checkpoint
     digest, suffixes = tip, []
     if payload is None:
-        payload = _read_checkpoint(replicas, digest)
+        payload = read_checkpoint(replicas, digest)
     while True:
         suffix = _read_suffix(payload)
         if suffix is None:
             break
         digest, rows = suffix
         suffixes.append(rows)
-        payload = _read_checkpoint(replicas, digest)
+        payload = read_checkpoint(replicas, digest)
     if not suffixes:
         return payload
     rows = _checkpoint_rows(_load_checkpoint(payload, digest))

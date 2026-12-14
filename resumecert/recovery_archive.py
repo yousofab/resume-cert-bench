@@ -51,6 +51,14 @@ def _object_path(root, anchor):
     return root / f"{anchor.bundle_digest}.sqlite3"
 
 
+def _sync_directory(path):
+    directory = os.open(path, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(directory)
+    finally:
+        os.close(directory)
+
+
 def _install_verified_object(root, source, target, verify):
     """Create a verified object and synchronize its bytes and directory entry."""
     with TemporaryDirectory(dir=root) as work:
@@ -66,11 +74,7 @@ def _install_verified_object(root, source, target, verify):
             verify(target)
             with target.open("rb") as file:
                 os.fsync(file.fileno())
-        directory = os.open(root, os.O_RDONLY | os.O_DIRECTORY)
-        try:
-            os.fsync(directory)
-        finally:
-            os.close(directory)
+        _sync_directory(root)
 
 
 def _install_replica(root, image, anchor):

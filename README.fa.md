@@ -104,6 +104,10 @@
 
 در [مطالعهٔ بلوک‌های توانِ دو](docs/research/DYADIC_RECOVERY_CHECKPOINTS_V1_FA.md)، فهرست هش‌ها مستقیماً به بلوک‌های لازم برای بازیابی اشاره می‌کند. آزمایش تا ۲۵۶ انتشار، حجم فرادادهٔ نگه‌داری‌شده و تعداد فایل‌های لازم را مقایسه می‌کند.
 
+## پاک‌سازی فایل‌های قدیمی رسید
+
+در [مطالعهٔ نگه‌داری رسید](docs/research/CHECKPOINT_RETENTION_V1_FA.md)، عملیات عادی قفل اشتراکی می‌گیرند و پاک‌ساز با قفل انحصاری فقط فایل‌های خارج از وابستگی همهٔ نشانگرهای جاری را انتخاب می‌کند. آزمایش حجم آزادشده و بازیابی پس از بازگردانی فرادادهٔ محلی را می‌سنجد.
+
 ## منابع و بازتولید
 
 - [طرح پژوهش](docs/research/RESEARCH_PROTOCOL_FA.md)
@@ -151,4 +155,5 @@ python scripts/run_recovery_floor.py --check results/recovery_floor_v1.json
 python scripts/run_automatic_recovery.py --check results/automatic_recovery_v1.json
 python scripts/run_incremental_checkpoint.py --check results/incremental_checkpoint_v1.json
 python scripts/run_dyadic_checkpoint.py --check results/dyadic_checkpoint_v1.json
+python scripts/run_checkpoint_retention.py --check results/checkpoint_retention_v1.json
 ```
