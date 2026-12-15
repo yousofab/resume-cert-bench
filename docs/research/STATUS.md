@@ -60,6 +60,8 @@
 
 - [Checkpoint retention](CHECKPOINT_RETENTION_V1.md) measures three guarded sweeps, verifies recovery after local rollback, and tests races with in-flight publication.
 
+- [Checkpoint scrub](CHECKPOINT_SCRUB_V1.md) verifies and repairs checkpoint replicas for current pins and compares independent recovery before and after complementary faults.
+
 ## Planned study
 
 | Stage | Work | Exit criterion |

@@ -1,0 +1,43 @@
+{
+  "cases": [
+    {
+      "active_objects": 5,
+      "combined_recovery_before": true,
+      "confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "defects": [
+        "corrupt",
+        "missing"
+      ],
+      "double_loss_stopped_before_any_repair": true,
+      "independent_recovery_paths_after": 2,
+      "independent_recovery_paths_before": 0,
+      "publications": 15,
+      "recovered_revision": 19,
+      "repaired_bytes": 4278,
+      "repaired_copies": 2
+    },
+    {
+      "active_objects": 9,
+      "combined_recovery_before": true,
+      "confirmations": [
+        "confirmed",
+        "confirmed"
+      ],
+      "defects": [
+        "corrupt",
+        "missing"
+      ],
+      "double_loss_stopped_before_any_repair": true,
+      "independent_recovery_paths_after": 2,
+      "independent_recovery_paths_before": 0,
+      "publications": 255,
+      "recovered_revision": 259,
+      "repaired_bytes": 66655,
+      "repaired_copies": 2
+    }
+  ],
+  "schema": "resumecert-checkpoint-scrub-v1"
+}

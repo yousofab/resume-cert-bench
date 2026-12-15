@@ -132,6 +132,10 @@ The [dyadic checkpoint study](docs/research/DYADIC_RECOVERY_CHECKPOINTS_V1.md) p
 
 The [checkpoint retention study](docs/research/CHECKPOINT_RETENTION_V1.md) uses shared archive locks for normal operations and exclusive locks to preview or reclaim checkpoint objects unreachable from every current pin. It measures the reclaimed metadata and verifies cold recovery after a local rollback.
 
+## Restoring independent checkpoint replicas
+
+The [checkpoint scrub study](docs/research/CHECKPOINT_SCRUB_V1.md) verifies every live copy against the pinned digest and rebuilds missing or corrupt replicas from verified bytes. It measures cold recovery with one archive at a time before and after repair.
+
 ## Reproduce
 
 Python 3.12 is used for repository verification. No API key, GPU, or package installation is needed.
@@ -169,6 +173,7 @@ python scripts/run_automatic_recovery.py --check results/automatic_recovery_v1.j
 python scripts/run_incremental_checkpoint.py --check results/incremental_checkpoint_v1.json
 python scripts/run_dyadic_checkpoint.py --check results/dyadic_checkpoint_v1.json
 python scripts/run_checkpoint_retention.py --check results/checkpoint_retention_v1.json
+python scripts/run_checkpoint_scrub.py --check results/checkpoint_scrub_v1.json
 ```
 
 GitHub Actions runs the reproduction and unit checks. The artifact check preserves the recorded witness and the proposal and institutional mark digests; the simulator checks cover the read budget and evidence verification.
