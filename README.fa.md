@@ -108,6 +108,10 @@
 
 در [مطالعهٔ نگه‌داری رسید](docs/research/CHECKPOINT_RETENTION_V1_FA.md)، عملیات عادی قفل اشتراکی می‌گیرند و پاک‌ساز با قفل انحصاری فقط فایل‌های خارج از وابستگی همهٔ نشانگرهای جاری را انتخاب می‌کند. آزمایش حجم آزادشده و بازیابی پس از بازگردانی فرادادهٔ محلی را می‌سنجد.
 
+## ترمیم کپی‌های رسید برای بازیابی مستقل
+
+در [مطالعهٔ بازبینی و ترمیم](docs/research/CHECKPOINT_SCRUB_V1_FA.md)، هش کپی‌های لازم با نشانگر جاری سنجیده می‌شود و کپی گمشده یا خراب از روی بایت‌های تأییدشده بازسازی می‌شود. بازیابی تک‌آرشیوی قبل و بعد از ترمیم آزمایش می‌شود.
+
 ## منابع و بازتولید
 
 - [طرح پژوهش](docs/research/RESEARCH_PROTOCOL_FA.md)
@@ -156,4 +160,5 @@ python scripts/run_automatic_recovery.py --check results/automatic_recovery_v1.j
 python scripts/run_incremental_checkpoint.py --check results/incremental_checkpoint_v1.json
 python scripts/run_dyadic_checkpoint.py --check results/dyadic_checkpoint_v1.json
 python scripts/run_checkpoint_retention.py --check results/checkpoint_retention_v1.json
+python scripts/run_checkpoint_scrub.py --check results/checkpoint_scrub_v1.json
 ```
