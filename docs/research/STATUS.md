@@ -62,6 +62,8 @@
 
 - [Checkpoint scrub](CHECKPOINT_SCRUB_V1.md) verifies and repairs checkpoint replicas for current pins and compares independent recovery before and after complementary faults.
 
+- [Whole replica rebuild](CHECKPOINT_REPLICA_REBUILD_V1.md) reconstructs a missing archive directory and measures isolated recovery and copy volume with the independent pin behind compatible journals.
+
 ## Planned study
 
 | Stage | Work | Exit criterion |

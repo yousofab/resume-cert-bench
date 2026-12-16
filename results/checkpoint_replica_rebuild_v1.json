@@ -1,0 +1,69 @@
+{
+  "cases": [
+    {
+      "checkpoint_objects": 5,
+      "complete_copy": {
+        "payload_bytes": 743103,
+        "payload_files": 21
+      },
+      "isolated_recovery": {
+        "older_than_pin": {
+          "confirmations": [
+            "confirmed",
+            "confirmed"
+          ],
+          "revision": 19
+        }
+      },
+      "pin_revision": 19,
+      "pinned_publications": 15,
+      "recovery_images": 1,
+      "stage_30_refused_missing_root": true,
+      "unpinned_publications": 0,
+      "verified_rebuild": {
+        "payload_bytes": 54949,
+        "payload_files": 6
+      }
+    },
+    {
+      "checkpoint_objects": 9,
+      "complete_copy": {
+        "payload_bytes": 18243040,
+        "payload_files": 267
+      },
+      "isolated_recovery": {
+        "intermediate_journal": {
+          "confirmations": [
+            "confirmed",
+            "confirmed"
+          ],
+          "revision": 260
+        },
+        "latest_journal": {
+          "confirmations": [
+            "confirmed",
+            "confirmed"
+          ],
+          "revision": 261
+        },
+        "older_than_pin": {
+          "confirmations": [
+            "confirmed",
+            "confirmed"
+          ],
+          "revision": 259
+        }
+      },
+      "pin_revision": 259,
+      "pinned_publications": 255,
+      "recovery_images": 3,
+      "stage_30_refused_missing_root": true,
+      "unpinned_publications": 2,
+      "verified_rebuild": {
+        "payload_bytes": 359878,
+        "payload_files": 12
+      }
+    }
+  ],
+  "schema": "resumecert-checkpoint-replica-rebuild-v1"
+}

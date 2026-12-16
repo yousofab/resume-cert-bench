@@ -95,3 +95,5 @@ jobs:
         run: python scripts/run_checkpoint_retention.py --check results/checkpoint_retention_v1.json
       - name: Reproduce checkpoint replica scrub and independent recovery
         run: python scripts/run_checkpoint_scrub.py --check results/checkpoint_scrub_v1.json
+      - name: Reproduce whole archive replacement and isolated recovery
+        run: python scripts/run_checkpoint_replica_rebuild.py --check results/checkpoint_replica_rebuild_v1.json
