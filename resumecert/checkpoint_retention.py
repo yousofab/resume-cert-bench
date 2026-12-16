@@ -1,5 +1,6 @@
-"""Reclaim unreachable checkpoint objects in an explicitly bound archive domain."""
+"""Maintain checkpoint objects in an explicitly bound archive domain."""
 from contextlib import ExitStack, contextmanager
+import ctypes
 from dataclasses import dataclass
 import fcntl
 from hashlib import sha256
@@ -12,9 +13,11 @@ from tempfile import TemporaryDirectory
 from .archive_transfer import write_transaction
 from .automatic_recovery import _checkpoint_path, _read_checkpoint, _read_pin
 from .dyadic_checkpoint import DyadicCheckpointArchive, _materialize_blocks
-from .recovery_archive import _sync_directory
+from .journal_quorum import _verified_history
+from .recovery_archive import _copy_current, _object_path, _sync_directory
 from .recovery_bundle import _sha256
 from .recovery_floor import _canonical_json, _load_checkpoint
+from .recovery_journal import _verify_local_receipts
 from .witnessed_authority import StateMismatch
 
 
@@ -49,6 +52,16 @@ class CheckpointScrub:
     repaired_bytes: int
 
 
+@dataclass(frozen=True, slots=True)
+class CheckpointReplicaRebuild:
+    replica: Path
+    pins: int
+    checkpoint_objects: int
+    recovery_images: int
+    checkpoint_bytes: int
+    image_bytes: int
+
+
 def _inspect_copy(path, digest):
     try:
         metadata = path.lstat()
@@ -76,23 +89,45 @@ def _repair_copy(path, payload, digest):
         _sync_directory(path.parent)
 
 
+def _install_archive_directory(staged, destination):
+    """Publish a complete sibling directory without replacing any existing path."""
+    at_fdcwd, rename_noreplace = -100, 1
+    try:
+        renameat2 = ctypes.CDLL(None, use_errno=True).renameat2
+    except AttributeError as error:
+        raise OSError("checkpoint replica rebuild requires Linux renameat2") from error
+    renameat2.argtypes = (ctypes.c_int, ctypes.c_char_p, ctypes.c_int,
+                          ctypes.c_char_p, ctypes.c_uint)
+    renameat2.restype = ctypes.c_int
+    if renameat2(at_fdcwd, os.fsencode(staged), at_fdcwd, os.fsencode(destination),
+                 rename_noreplace) != 0:
+        code = ctypes.get_errno()
+        raise OSError(code, os.strerror(code), destination)
+    _sync_directory(destination.parent)
+
+
 class RetainedCheckpointArchive(DyadicCheckpointArchive):
     """Coordinate checkpoint publication, restore and collection on one host."""
 
     __slots__ = ()
 
+    def _retention_scope(self):
+        return _canonical_json({"format": "resumecert-checkpoint-retention/v1",
+                                "pin_store": str(self.pin_store),
+                                "replicas": [str(path) for path in sorted(self.replicas)]})
+
     @contextmanager
-    def _retention_gate(self, *, exclusive=False, bind=False, allow_missing=False):
-        replicas = sorted(self.replicas)
-        scope = _canonical_json({"format": "resumecert-checkpoint-retention/v1",
-                                 "pin_store": str(self.pin_store), "replicas": [str(p) for p in replicas]})
+    def _retention_gate(self, *, exclusive=False, bind=False, allow_missing=False, rebuilding=None):
+        scope = self._retention_scope()
         flags = os.O_RDWR | os.O_NOFOLLOW
         if bind:
             flags |= os.O_CREAT
         with ExitStack() as stack:
             empty = []
             acquired = 0
-            for root in replicas:
+            for root in sorted(self.replicas):
+                if root == rebuilding:
+                    continue
                 try:
                     file = stack.enter_context(os.fdopen(os.open(root / _GATE, flags, 0o600), "r+b"))
                 except FileNotFoundError as error:
@@ -137,7 +172,7 @@ class RetainedCheckpointArchive(DyadicCheckpointArchive):
         with self._retention_gate(allow_missing=True):
             return super().restore_latest(provider_id, store_id, destination)
 
-    def _trace_current_checkpoints(self, db, read_checkpoint):
+    def _trace_current_checkpoints(self, db, read_checkpoint, visit_history=None):
         identities = db.execute("""
             SELECT provider_id, store_id FROM publication_pins ORDER BY provider_id, store_id
         """).fetchall()
@@ -157,6 +192,8 @@ class RetainedCheckpointArchive(DyadicCheckpointArchive):
             anchor, _ = history[-1]
             if anchor.revision != revision or (anchor.provider_id, anchor.store_id) != identity:
                 raise StateMismatch("checkpoint does not match the publication pin identity and revision")
+            if visit_history is not None:
+                visit_history(identity, history)
         return len(identities), live
 
     def collect_checkpoints(self, *, dry_run=True):
@@ -221,3 +258,56 @@ class RetainedCheckpointArchive(DyadicCheckpointArchive):
                         repaired_bytes += len(payload)
                 return CheckpointScrub(pins, len(live), tuple(defects),
                                        0 if dry_run else len(defects), repaired_bytes)
+
+    def rebuild_checkpoint_replica(self, replica):
+        """Recreate one absent configured root from the verified recovery window."""
+        target = Path(os.path.abspath(replica))
+        if target not in self.replicas or len(self.replicas) < 2:
+            raise ValueError("checkpoint rebuild requires a configured replica with surviving peers")
+        survivors = tuple(root for root in self.replicas if root != target)
+        with self._retention_gate(exclusive=True, rebuilding=target):
+            if os.path.lexists(target):
+                raise StateMismatch("checkpoint replica rebuild requires an absent destination")
+            with self._connect_pin() as db, write_transaction(db):
+                return self._rebuild_replica(db, target, survivors)
+
+    def _rebuild_replica(self, db, target, survivors):
+        with TemporaryDirectory(prefix=".resumecert-rebuild-", dir=target.parent) as work:
+            staged = Path(work)
+            checkpoints, images = {}, {}
+
+            def checkpoint_from_survivors(_replicas, digest):
+                path = _checkpoint_path(staged, digest)
+                if digest in checkpoints:
+                    return _read_checkpoint((staged,), digest)
+                payload = _read_checkpoint(survivors, digest)
+                _repair_copy(path, payload, digest)
+                checkpoints[digest] = len(payload)
+                return payload
+
+            def stage_recovery_images(identity, pinned):
+                with self._locked_heads(identity, 0) as heads, self._locked_journals(identity, 2) as journals:
+                    history = _verified_history(journals, pinned)
+                    _verify_local_receipts(heads, history[-1][0])
+                for anchor, _ in history[len(pinned) - 1:]:
+                    digest = anchor.bundle_digest
+                    if digest in images:
+                        continue
+                    path = _object_path(staged, anchor)
+                    _copy_current(survivors, anchor, path)
+                    with path.open("rb") as file:
+                        os.fchmod(file.fileno(), 0o600)
+                        os.fsync(file.fileno())
+                    images[digest] = path.stat().st_size
+
+            pins, live = self._trace_current_checkpoints(db, checkpoint_from_survivors,
+                                                         stage_recovery_images)
+            with (staged / _GATE).open("xb") as file:
+                os.fchmod(file.fileno(), 0o600)
+                file.write(self._retention_scope())
+                file.flush()
+                os.fsync(file.fileno())
+            _sync_directory(staged)
+            _install_archive_directory(staged, target)
+        return CheckpointReplicaRebuild(target, pins, len(live), len(images),
+                                        sum(checkpoints.values()), sum(images.values()))

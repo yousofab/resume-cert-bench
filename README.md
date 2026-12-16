@@ -136,6 +136,8 @@ The [checkpoint retention study](docs/research/CHECKPOINT_RETENTION_V1.md) uses 
 
 The [checkpoint scrub study](docs/research/CHECKPOINT_SCRUB_V1.md) verifies every live copy against the pinned digest and rebuilds missing or corrupt replicas from verified bytes. It measures cold recovery with one archive at a time before and after repair.
 
+The [whole replica rebuild study](docs/research/CHECKPOINT_REPLICA_REBUILD_V1.md) replaces a lost archive directory with verified checkpoint dependencies and the recovery images between the independent pin and the compatible journal head. It compares isolated recovery and logical copy volume with a full archive copy.
+
 ## Reproduce
 
 Python 3.12 is used for repository verification. No API key, GPU, or package installation is needed.
