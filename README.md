@@ -10,6 +10,8 @@ For example, a document may have a recorded approval but a newer version than th
 
 **Research closeout (stage 32).** The registered comparison is complete, with no pooled adaptive gain at two reads. The [research synthesis and evidence audit](docs/research/RESEARCH_CLOSEOUT_V1.md) explains the primary finding, observation-cost sensitivity, supporting engineering studies and study boundaries.
 
+**Research manuscript (stage 33, version 1.0).** [Paper PDF](docs/publication/ResumeCert_Manuscript_v1.pdf) · [Editable manuscript](docs/publication/MANUSCRIPT.md) · [Reviewer artifact guide](docs/publication/REVIEW_GUIDE.md) · [Publication checklist](docs/publication/PUBLICATION_CHECKLIST.md). Development is frozen for this research cycle; author sign-off and independent review remain pending. No journal submission or acceptance is claimed.
+
 ## Research status
 
 | Item | Status |
