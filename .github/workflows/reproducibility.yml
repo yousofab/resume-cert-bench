@@ -97,3 +97,5 @@ jobs:
         run: python scripts/run_checkpoint_scrub.py --check results/checkpoint_scrub_v1.json
       - name: Reproduce whole archive replacement and isolated recovery
         run: python scripts/run_checkpoint_replica_rebuild.py --check results/checkpoint_replica_rebuild_v1.json
+      - name: Verify closeout evidence and matched policy recount
+        run: python scripts/run_research_closeout.py --check

@@ -1,0 +1,176 @@
+{
+  "analysis": "post-hoc recount of already recorded data",
+  "artifact_sha256": {
+    "results/archive_delivery_v1.json": "2b7dac2d1319610a0ad3cd1a51307f37f1fcda70b4d78b0e5617671debdb9101",
+    "results/archive_repair_v1.json": "0e28be9b43ad592324790d6850169a1862e7c7fba957d8f3beb8acd13fe28154",
+    "results/archive_repair_v1_runs.jsonl.gz": "d3341eaf9bb301981eba9a51802598c42cbf2c51f3f860d6aec9f8bc7f9c192f",
+    "results/archive_transfer_v1.json": "6a27f825d2913adb4be1ef485ad968599573c5ffd2f307f6e9900b8b0cfc7d3f",
+    "results/archive_transfer_v1_runs.jsonl.gz": "c68496f981e53356006f3eb236515e07fbd7321ec8a9f3a0469a8f379a5e8192",
+    "results/authority_checkpoint_v1.json": "1bcb8e96aa6c2ff8e93fc9688a6c146a96f0c8317d91f69cef1bd3d989fab91d",
+    "results/authority_redo_chain_v1.json": "cc789067eb170aab12adb0dd8a48cae398ea22ed07bfd7e3a7c9537cd3a85343",
+    "results/authority_rollback_v1.json": "5324c71e5f77d4e2d92502cdbc9b209fb83ccac9c6508db5a48b1b1ba3334e7b",
+    "results/automatic_recovery_v1.json": "9df2d83037d89aa8a732d984715b532cd02d60e9aa45df786cac716ca06e0301",
+    "results/checkpoint_replica_rebuild_v1.json": "16373f1414995d4c6534b439e6482f9dc1a2eb1e6550a424bb1876dd47c5c544",
+    "results/checkpoint_retention_v1.json": "0d3de518bbeec50b6beb8aef26da357fae03683ef615e8c370f2cafdfeab225c",
+    "results/checkpoint_scrub_v1.json": "34201d7c9f83ddb5a9d1096cec79ec38b9302d09f274f6ed7a317df53381d950",
+    "results/confirmatory_v1.json": "9830ed2eca39884239de485ed8f1cc50725ba54f34fd0943b87bd5de51219e4f",
+    "results/confirmatory_v1_runs.jsonl.gz": "f7426341f93e41cb3a26285e6dfae8d7c3627958c914705e63f9232cd2a243b8",
+    "results/destination_revocation_v1.json": "f333d712c9420d6ad041e2e0ab1a02d74358e6f88dc289aaaecdc45d505c5af7",
+    "results/dyadic_checkpoint_v1.json": "fae05d1bfc69f92e5eca46bdb9d5904f3e2202dadc86cef8d20cef3667584bb4",
+    "results/incremental_checkpoint_v1.json": "9d80ba8e4cb1d784116433bfdc404c84dcb59c1a5263533d64c75ccb6ec32086",
+    "results/journal_quorum_v1.json": "dd9873a42b2fbe51bff77f5a7fe84e0b559bf9d4482a23815666424c4a6048d2",
+    "results/matched_pilot_coverage_v1.svg": "62087fac13b9be1a89e78e4abe466422dfc485c71e49af6831d757530a0c3773",
+    "results/matched_pilot_fixtures_v1.json": "a3e5fd69c5e3748a25f00a15daf48f352efa356f90f717e9aeb1ef16b478cc7e",
+    "results/matched_pilot_v1.json": "0046d8ff57e56ea2e88e052566452b9e976c055f439f94c34014404b6d9023ce",
+    "results/open_tail_v1.json": "cb5651bbe9b67f8418601e81cbbf806f7409cad6299263ca9ce6d7e97e966784",
+    "results/overlapping_checkpoints_v1.json": "9164be5e48ffb45c26825a8bfa0070f0385e483e9e9e331e16e9cb2f28212313",
+    "results/provider_authority_v1.json": "de53c89e9ba49bc5efa85bce1b374131862179d4a509e080d49d6dfd07d23ffa",
+    "results/provider_failover_v1.json": "af72c0167488bd1a055a18f38e70a3f3c5b2557bf5c3856522a9ae69e6563252",
+    "results/recovery_archive_v1.json": "9d033a8313f07ff6a1d2690a006d7902a4e63a4cacf5d63ac3e923e2afabe2fa",
+    "results/recovery_bundle_v1.json": "a0236e564a278b25c5eda7efa2959062eb9931fcd6396aee3dceaaf127581c39",
+    "results/recovery_catalog_v1.json": "43d31ed353bcaa78064f147bbe9c9357420984115497b1b7169b0ab8e9340b06",
+    "results/recovery_floor_v1.json": "61f76311b1413141c081516caf5f7640e6ac57e5ad100055cbc3dddd05314fac",
+    "results/recovery_journal_v1.json": "c66389be054d0755237332f59597cbb74bbf98f8ed04557246ae905ca2c654e8",
+    "results/recovery_watermarks_v1.json": "606429d812b6383819e4cccac63b761c465d512f30c29089969ff811798b92df",
+    "results/retention_v1.json": "62da7c179141ec1f95339cadc634461fa8b1f2ab0be9534238dc508e292735f1",
+    "results/simulator_smoke_v1.json": "27a6def0b0240024e0943c22c899fcbfc9748d4207aebc00259addf605d75e0b",
+    "results/terminal_evidence_v1.json": "5155f9ada2983e8b3813660d1f255073ee088a12e70a98fdb8e1754076713b2c",
+    "results/witness_redo_v1.json": "b8ab586b17a45c0e76c8d52f1fa7bae41bdbb0fcf90bfd091b721bdb65060d16",
+    "study/confirmatory-v1/manifest.json": "e2337c52ffb0aa7f2b7703ea22fe8b3baa385db163846aaa69e8616ead012a4c",
+    "study/confirmatory-v1/plan.json": "441f203cc9e28a40dba9731c207ca5d64c6d047686b441c334f591015649a7d6"
+  },
+  "budget_two": {
+    "grouped": {
+      "matched": {
+        "adaptive_only": 0,
+        "both": 30,
+        "fixed_only": 0,
+        "neither": 66
+      },
+      "policies": {
+        "adaptive": {
+          "affordable": 47,
+          "affordable_deferred": 17,
+          "cases": 96,
+          "certified": 30,
+          "certified_allow": 14,
+          "certified_block": 16,
+          "over_budget_deferred": 49,
+          "spent": 184
+        },
+        "fixed": {
+          "affordable": 47,
+          "affordable_deferred": 17,
+          "cases": 96,
+          "certified": 30,
+          "certified_allow": 14,
+          "certified_block": 16,
+          "over_budget_deferred": 49,
+          "spent": 184
+        },
+        "optimal_tree": {
+          "affordable": 47,
+          "affordable_deferred": 10,
+          "cases": 96,
+          "certified": 37,
+          "certified_allow": 14,
+          "certified_block": 23,
+          "over_budget_deferred": 49,
+          "spent": 189
+        }
+      }
+    },
+    "primary_regime_grid": {
+      "matched": {
+        "adaptive_only": 0,
+        "both": 11,
+        "fixed_only": 0,
+        "neither": 85
+      },
+      "policies": {
+        "adaptive": {
+          "affordable": 25,
+          "affordable_deferred": 14,
+          "cases": 96,
+          "certified": 11,
+          "certified_allow": 1,
+          "certified_block": 10,
+          "over_budget_deferred": 71,
+          "spent": 184
+        },
+        "fixed": {
+          "affordable": 25,
+          "affordable_deferred": 14,
+          "cases": 96,
+          "certified": 11,
+          "certified_allow": 1,
+          "certified_block": 10,
+          "over_budget_deferred": 71,
+          "spent": 184
+        },
+        "optimal_tree": {
+          "affordable": 25,
+          "affordable_deferred": 13,
+          "cases": 96,
+          "certified": 12,
+          "certified_allow": 1,
+          "certified_block": 11,
+          "over_budget_deferred": 71,
+          "spent": 157
+        }
+      }
+    },
+    "unequal": {
+      "matched": {
+        "adaptive_only": 0,
+        "both": 8,
+        "fixed_only": 0,
+        "neither": 88
+      },
+      "policies": {
+        "adaptive": {
+          "affordable": 12,
+          "affordable_deferred": 4,
+          "cases": 96,
+          "certified": 8,
+          "certified_allow": 0,
+          "certified_block": 8,
+          "over_budget_deferred": 84,
+          "spent": 184
+        },
+        "fixed": {
+          "affordable": 12,
+          "affordable_deferred": 4,
+          "cases": 96,
+          "certified": 8,
+          "certified_allow": 0,
+          "certified_block": 8,
+          "over_budget_deferred": 84,
+          "spent": 96
+        },
+        "optimal_tree": {
+          "affordable": 12,
+          "affordable_deferred": 4,
+          "cases": 96,
+          "certified": 8,
+          "certified_allow": 0,
+          "certified_block": 8,
+          "over_budget_deferred": 84,
+          "spent": 96
+        }
+      }
+    }
+  },
+  "confirmatory_freeze": {
+    "commit": "09b77a40880045f6c8f85d0ddf90c241635d7a61",
+    "fixture_sha256": "407fec0da90a81a663528e79193566950482c4bbbba062d3475e9e23a992e382",
+    "manifest_sha256": "e2337c52ffb0aa7f2b7703ea22fe8b3baa385db163846aaa69e8616ead012a4c",
+    "pinned_artifacts": 17
+  },
+  "schema": "resumecert-research-closeout-v1",
+  "trace_counts": {
+    "archive_repair_v1": 20160,
+    "archive_transfer_v1": 7680,
+    "confirmatory_v1": 3648
+  }
+}
