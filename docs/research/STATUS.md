@@ -64,7 +64,9 @@
 
 - [Whole replica rebuild](CHECKPOINT_REPLICA_REBUILD_V1.md) reconstructs a missing archive directory and measures isolated recovery and copy volume with the independent pin behind compatible journals.
 
-## Planned study
+- [Research closeout](RESEARCH_CLOSEOUT_V1.md) consolidates the registered result and exploratory studies, recounts the budget-two comparison and records the existing evidence digests.
+
+## Separately scoped follow-on research
 
 | Stage | Work | Exit criterion |
 | --- | --- | --- |

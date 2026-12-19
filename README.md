@@ -8,6 +8,8 @@ An agent can remember the correct next step after an interruption even when that
 
 For example, a document may have a recorded approval but a newer version than the one approved. The proposed benchmark holds the action, checkpoint, and resumption message constant across matched scenarios and changes the precondition that governs the action. An independent verifier checks the decision, supporting observations, and read cost.
 
+**Research closeout (stage 32).** The registered comparison is complete, with no pooled adaptive gain at two reads. The [research synthesis and evidence audit](docs/research/RESEARCH_CLOSEOUT_V1.md) explains the primary finding, observation-cost sensitivity, supporting engineering studies and study boundaries.
+
 ## Research status
 
 | Item | Status |
@@ -176,12 +178,14 @@ python scripts/run_incremental_checkpoint.py --check results/incremental_checkpo
 python scripts/run_dyadic_checkpoint.py --check results/dyadic_checkpoint_v1.json
 python scripts/run_checkpoint_retention.py --check results/checkpoint_retention_v1.json
 python scripts/run_checkpoint_scrub.py --check results/checkpoint_scrub_v1.json
+python scripts/run_checkpoint_replica_rebuild.py --check results/checkpoint_replica_rebuild_v1.json
+python scripts/run_research_closeout.py --check
 ```
 
 GitHub Actions runs the reproduction and unit checks. The artifact check preserves the recorded witness and the proposal and institutional mark digests; the simulator checks cover the read budget and evidence verification.
 
-## Next milestone
+## Research version and review
 
-The SQLite transfer and durable checkpoint repair studies are complete. A model-based read policy remains a potential exploratory study. See the [research status and roadmap](docs/research/STATUS.md).
+The controlled analysis and complementary engineering studies are consolidated in the [research closeout](docs/research/RESEARCH_CLOSEOUT_V1.md). Feature expansion for this version is frozen. A model-based read policy remains a separately scoped exploratory study. See the [research status](docs/research/STATUS.md).
 
 To cite this repository, use [CITATION.cff](CITATION.cff). The institutional marks are displayed in the [acknowledgments](docs/ACKNOWLEDGMENTS.md) for educational context.
