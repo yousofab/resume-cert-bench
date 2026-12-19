@@ -1,0 +1,28 @@
+# Claim-to-evidence map · research version 1.0
+
+This is a stage-33 publication audit over the stage-32 evidence commit [893c223](https://github.com/yousofab/resume-cert-bench/commit/893c223535f131cef55e5159c5bf6aa7432ec55b). It adds no new experimental case or method. Tables 1–4 and all numerical figure data are obtained from archived JSON by the verification and renderer scripts. Narrative claims were separately checked against reports, code and outcomes. The inventory hash checks do not prove that narrative statements are true; the mapping below is for independent review.
+
+| Claim / manuscript section | Exact evidence and reproduction | Interpretation / ceiling |
+|---|---|---|
+| 3.1 conditional soundness | [Contract](../../resumecert/contract.py), [inference](../../resumecert/inference.py), [verifier](../../resumecert/verifier.py); actual world in compatible set | Elementary implication conditional on declared contract, authentic facts and stable world |
+| 3.3 planning and hindsight | [Policies](../../resumecert/pilot/policies.py), particularly Planner.fixed/tree/greedy/witness_cost | Uniform prior; not a universal bound from tree results |
+| 3.4 witness 4/8 vs 8/8 | [Exhaustive proof](../../proof/witness.py), [record](../../proof/witness_result.json); verify_repository.py | Constructed existence counterexample; no empirical model data |
+| 4.1 development 24 pairs, 12 controls | [Pilot design](../research/MATCHED_PILOT_V1.md), [fixtures](../../results/matched_pilot_fixtures_v1.json), [summary](../../results/matched_pilot_v1.json) | Developmental, motivated comparator and budget |
+| 4.1–4.2 registered finite comparison | [Protocol](../research/CONFIRMATORY_PROTOCOL_V1.md), [plan](../../study/confirmatory-v1/plan.json), [freeze](../../study/confirmatory-v1/manifest.json), [freeze verifier](../../scripts/verify_freeze.py) | Git commitment, not independent preregistration or hidden test set |
+| 5.1 zero contrast; 11 same / 96, 1 allow + 10 blocks; 184 units each; 47 of 48 allows deferred | [Confirmatory summary](../../results/confirmatory_v1.json), keys primary, budget_grid.2; [results](../research/CONFIRMATORY_RESULTS_V1.md); [full traces](../../results/confirmatory_v1_runs.jsonl.gz) | Prespecified negative result; no equivalence or population inference |
+| 5.2 pilot 19/48 vs 22/48 at 92 units; held-out grid | Pilot summary primary.2; confirmatory budget_grid.0–4 | Distinct development and confirmatory suites; grid is secondary |
+| 5.3 71 over budget, 14 affordable-deferred, 25 hindsight ceiling; 30 grouped, 8 repriced | [Closeout](../../results/research_closeout_v1.json), budget_two; [recount script](../../scripts/run_research_closeout.py) | Planned secondary regimes; stage-32 recount post hoc. Affordable with hindsight does not imply a common feasible policy |
+| 5.4 checkpoint false 24 + 24 and 96 rejected; full read 96 at 528; trusted controls | Confirmatory summary budget_grid.2.checkpoint, controls, full_read.pooled | Synthetic negative and positive controls; verifier rejects unsupported right guesses |
+| 6, local commit validation | [Transfer data](../../results/archive_transfer_v1.json), by_budget.4; [transfer paper](../research/ARCHIVE_TRANSFER_V1.md); 7,680 traces | 76 still eligible / 84 revoked after initial verified allow; logical counts, same SQLite writer transaction |
+| 6, repair and crossover | [Repair data](../../results/archive_repair_v1.json), groups.single_commit.3/4; [repair report](../research/ARCHIVE_REPAIR_V1.md); 20,160 traces | 144 + 384λ vs 340 at equal outcome, not wall-clock speed |
+| 6, permanent retirement | [Failover data](../../results/provider_failover_v1.json), summary; [report](../research/PROVIDER_FAILOVER_V1.md) | 16 matched schedules per policy; conservative unresolved outcomes not duplicate-free completion |
+| 6, independent recovery floor | [Recovery floor](../../results/recovery_floor_v1.json), counts and controls; [report](../research/PORTABLE_RECOVERY_FLOOR_V1.md) | 27 paired file assignments; shared pin rollback boundary |
+| 6, archive replica copy size | [Rebuild data](../../results/checkpoint_replica_rebuild_v1.json), cases[-1]; [report](../research/CHECKPOINT_REPLICA_REBUILD_V1.md) | 255 pins + 2 later entries; logical payload bytes, not latency; only tested process failures |
+| 8, trace and manifest inventory | [Closeout JSON](../../results/research_closeout_v1.json), trace_counts, artifact_sha256, confirmatory_freeze | 31,488 records in 3 streams, 37 result/plan files, 17 freeze files. Not independent samples |
+| 8, substantive AI contribution | [Contributors](../../CONTRIBUTORS.md), commit trailers and [acknowledgments](../ACKNOWLEDGMENTS.md) | AI-assisted artifact development and synthesis; author confirmation pending. No LLM experimental decision policy |
+
+## Claim exclusion register
+
+Do not claim that greedy adaptivity outperforms fixed querying in the confirmatory test; that the exact prior tree is a hindsight oracle; that API grouping improves real latency; that 31,488 records are independent samples; that the certificate guarantees production safety; that recovery is exactly-once across independent providers or arbitrary shared rollback; or that any external manuscript review, empirical LLM evaluation, human-subjects study, clinical finding, journal acceptance, formal artifact badge, DOI, public license, or unique priority has been obtained.
+
+The source review updates the bibliographic status of Rabanser et al. to published ICML 2026 proceedings; v2 revisions of AID-Guard and CoAgent (15 December 2026) are used explicitly. This changes scholarly framing, not the historical stage-32 data or report.

@@ -66,6 +66,8 @@
 
 - [Research closeout](RESEARCH_CLOSEOUT_V1.md) consolidates the registered result and exploratory studies, recounts the budget-two comparison and records the existing evidence digests.
 
+- [Publication manuscript v1.0](../publication/ResumeCert_Manuscript_v1.pdf) and [reviewer dossier](../publication/REVIEW_GUIDE.md) (stage 33): four result-linked tables, three evidence figures, targeted literature ledger, disclosure and release checklist. Feature development is frozen; independent review and author-controlled distribution/submission remain pending.
+
 ## Separately scoped follow-on research
 
 | Stage | Work | Exit criterion |

@@ -99,3 +99,5 @@ jobs:
         run: python scripts/run_checkpoint_replica_rebuild.py --check results/checkpoint_replica_rebuild_v1.json
       - name: Verify closeout evidence and matched policy recount
         run: python scripts/run_research_closeout.py --check
+      - name: Verify manuscript tables and publication inventory
+        run: python scripts/verify_publication.py --check
